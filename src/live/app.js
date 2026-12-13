@@ -68471,11 +68471,5 @@ var Vse = class {
   },
   Use = new Vse(),
   x3 = Use;
-const __smdIsDev = /^(localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.)/.test(window.location.hostname);
-if (!__smdIsDev) {
-  x3.initialize("G-XM80XF3K6E");
-  Ise.clarity.init("t4g6ixdsp9");
-  x3.send({ hitType: "pageview", page: window.location.pathname });
-}
 ET(document.getElementById("root")).render(c.jsx(kse, {}));
 requestAnimationFrame(() => setTimeout(() => { const e = document.getElementById("smd-ssr"); if (e) e.remove(); }, 0));
