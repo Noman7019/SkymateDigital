@@ -14,6 +14,8 @@ DirectoryIndex api/render.php index.html
 
   # Removed pages -> home (301)
   RewriteRule ^(pricing|careers|testimonials)/?$ / [R=301,L,NC]
+  RewriteRule ^our-work/?$ /portfolio [R=301,L,NC]
+  RewriteRule ^about-us/?$ /about [R=301,L,NC]
   RewriteRule ^services/(media-buying|app-development|digital-marketing|seo-content-writing|website-development|automation-ai|website-maintenance)/?$ / [R=301,L,NC]
 
   # Trailing slash -> none (canonical URLs)

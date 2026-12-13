@@ -25435,6 +25435,9 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
         { label: "Store Development", to: "/services/store-development" },
         { label: "Branding", to: "/services/add-branding" },
         { label: "AI Automation", to: "/services/ai-automation" },
+        { label: "SEO", to: "/services/seo" },
+        { label: "Speed Optimization", to: "/services/speed-optimization" },
+        { label: "CRO", to: "/services/cro" },
       ],
     },
     { label: "Services", to: "/services" },
@@ -37055,6 +37058,9 @@ const ak = () => {
     { slug: "store-development", label: "Store Development" },
     { slug: "add-branding", label: "Add Branding " },
     { slug: "ai-automation", label: "Store Automation" },
+    { slug: "seo", label: "SEO" },
+    { slug: "speed-optimization", label: "Speed Optimization" },
+    { slug: "cro", label: "CRO" },
   ],
   Rl = {
     "store-development": {
@@ -37306,6 +37312,7 @@ const ak = () => {
         "From campaign strategy and audience targeting to advanced analytics and continuous optimisation, we help businesses generate more leads, increase sales, and maximise return on every advertising investment.",
       heroImage: hM,
     },
+    "seo":{slug:"seo",title:"SEO Services for Shopify Stores",heroSubtitle:"SEO for Shopify is how you improve your store's visibility in Google so more potential customers find your products.",heroIntro:"Shopify is a powerful platform, but without proper optimization, your store can remain invisible to search engines. We handle technical SEO, on-page work, content and AEO, and off-page SEO so your store can show up in Google, featured snippets, and AI answers.",descriptions:["Our Shopify SEO services cover technical SEO (site speed and Core Web Vitals, schema markup, crawl budget, mobile-first indexing, and XML sitemaps), on-page SEO (product and category pages, meta titles and descriptions, URL structure, and internal linking), content and AEO (blog content for featured snippets, FAQ schema, People Also Ask, and voice search), and off-page SEO (link building, digital PR, and local SEO for brick-and-click brands).","Search is shifting: SEO is traditional Google optimization, AEO is Answer Engine Optimization for featured snippets, People Also Ask, and voice search, and GEO is Generative Engine Optimization for AI citations in tools like ChatGPT and Perplexity. Sky Mate Digital handles all three, with a free initial audit to identify your biggest SEO opportunities."],comprehensiveItems:["Site speed optimization (Core Web Vitals)","Schema markup implementation","Crawl budget optimization","Mobile-first indexing compliance","XML sitemap management","Product and category page optimization","Meta title and description optimization","Internal linking strategy"],features:["Technical SEO","On-Page SEO","Content & AEO","Off-Page SEO","Free SEO audit"],advantageTitle:"Why Choose Sky Mate Digital for Shopify SEO?",advantageDescription:"We are a Shopify Partner agency with 250+ stores launched. We focus on revenue, not just rankings, keep all services under one team, and start with a free audit to show you where your store is leaking organic traffic.",heroImage:uq},"speed-optimization":{slug:"speed-optimization",title:"Speed Optimization for Shopify Stores",heroSubtitle:"Slow Shopify stores lose revenue. We find what is slowing your store down and fix it.",heroIntro:"53% of mobile users abandon a site if it takes longer than 3 seconds to load, Google uses Core Web Vitals as a ranking factor, and every 1-second delay in page load time can reduce conversions by 7%. We audit and speed up Shopify stores so they load faster and convert better.",descriptions:["The usual causes of a slow Shopify store are unoptimized images, too many apps, render-blocking CSS and JavaScript, slow theme code, no CDN, and a lack of caching. Our audit uses PageSpeed Insights, GTmetrix, WebPageTest, Core Web Vitals, and the Shopify Theme Inspector, then we implement image optimization, CSS/JS minification and deferral, critical CSS, a CDN, browser and server-side caching, font-display: swap, and app cleanup.","Targets we work toward are LCP under 2.5 seconds, CLS under 0.1, INP under 200ms, and a 50-80% improvement in load time. A free speed audit shows you exactly what is slowing the store down and how to fix it."],comprehensiveItems:["PageSpeed Insights analysis","GTmetrix and WebPageTest testing","Core Web Vitals assessment","Image optimization (WebP, lazy loading, compression)","CSS/JS minification and deferral","Critical CSS inlining","CDN and browser caching setup","Font optimization and app cleanup"],features:["Speed audit","Core Web Vitals","Image optimization","App cleanup","Caching & CDN"],advantageTitle:"A faster store keeps more of the traffic you already paid for.",advantageDescription:"We show you what is slowing your Shopify store down and implement the fixes that improve load time, search visibility, and conversions. Book a free speed audit to get a clear roadmap.",heroImage:uq},"cro":{slug:"cro",title:"Conversion Rate Optimization (CRO) for Shopify",heroSubtitle:"CRO is how you increase the percentage of visitors who buy, subscribe, or add to cart — without needing more traffic.",heroIntro:"The average Shopify conversion rate is 1-3%, which means most stores are leaving the rest of their traffic on the table. CRO can double or triple revenue without increasing traffic, compounds over time, and is driven by heatmaps, session recordings, and A/B testing.",descriptions:["Our Shopify CRO services include a CRO audit (Microsoft Clarity or Hotjar heatmaps, session recording review, funnel analysis, competitor benchmarking, and a mobile UX audit), A/B testing of product pages, checkout, CTAs, pricing, and landing pages, and UX/UI work such as product page redesign, trust signals, social proof, mobile experience, and cart abandonment reduction.","We aim for a 2-3x conversion-rate improvement, lower cart abandonment, higher average order value, and better mobile conversion. A free CRO audit identifies your biggest conversion leaks with a clear roadmap to fix them."],comprehensiveItems:["Heatmap analysis (Microsoft Clarity, Hotjar)","Session recording review","Funnel analysis","A/B testing of product pages and checkout","Trust signal and social proof optimization","Mobile UX optimization","Cart abandonment reduction","Landing page testing"],features:["CRO audit","A/B testing","UX/UI optimization","Heatmaps & recordings","Free CRO audit"],advantageTitle:"Fix the leaks before you buy more traffic.",advantageDescription:"We use heatmaps, recordings, and A/B tests to find where visitors drop off and improve the pages that already get traffic. Book a free CRO audit for a clear roadmap.",heroImage:uq},
   },
   Dl = ({ service: t }) => {
     var n;
@@ -37840,6 +37847,9 @@ const ak = () => {
   vq = () => c.jsx(Dl, { service: Rl["add-branding"] }),
   bq = () => c.jsx(Dl, { service: Rl["media-buying"] }),
   wq = () => c.jsx(Dl, { service: Rl["seo-content-writing"] }),
+  smdSeoPg = () => c.jsx(Dl, { service: Rl["seo"] }),
+  smdSpdPg = () => c.jsx(Dl, { service: Rl["speed-optimization"] }),
+  smdCroPg = () => c.jsx(Dl, { service: Rl["cro"] }),
   lk = "/assets/1-Dqhln3_m.webp",
   Sq = "/assets/dog-DsN5UmJ_.mp4",
   ck = "/assets/2-DAm3_5HL.webp",
@@ -68061,6 +68071,18 @@ const wse = ({ content: t, onChange: e }) => {
                           c.jsx(Ie, {
                             path: "/services/ai-automation",
                             element: c.jsx(mG, {}),
+                          }),
+                          c.jsx(Ie, {
+                            path: "/services/seo",
+                            element: c.jsx(smdSeoPg, {}),
+                          }),
+                          c.jsx(Ie, {
+                            path: "/services/speed-optimization",
+                            element: c.jsx(smdSpdPg, {}),
+                          }),
+                          c.jsx(Ie, {
+                            path: "/services/cro",
+                            element: c.jsx(smdCroPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/privacy-policy",

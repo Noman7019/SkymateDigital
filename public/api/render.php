@@ -27,6 +27,9 @@ $pages = [
     '/terms-of-service' => ['Terms of Service | Sky Mate Digital', 'The terms that govern use of skymatedigital.com and Sky Mate Digital services.'],
     '/terms-condition' => ['Terms of Service | Sky Mate Digital', 'The terms that govern use of skymatedigital.com and Sky Mate Digital services.'],
     '/content-creation' => ['Content Creation Portfolio | Sky Mate Digital', 'Content creation work produced by Sky Mate Digital.'],
+    '/services/seo' => ['SEO Services for Shopify Stores | Sky Mate Digital', 'Shopify SEO, AEO and GEO services that help stores show up in Google, featured snippets and AI answers. Free SEO audit available.'],
+    '/services/speed-optimization' => ['Speed Optimization for Shopify Stores | Sky Mate Digital', 'Shopify speed optimization to improve Core Web Vitals, load time and conversions. Free speed audit available.'],
+    '/services/cro' => ['Conversion Rate Optimization (CRO) for Shopify | Sky Mate Digital', 'Shopify CRO audits, A/B testing and UX fixes that turn more visitors into customers. Free CRO audit available.'],
 ];
 
 $status = 200; $title = ''; $desc = ''; $canonical = $site . ($path === '/' ? '/' : $path);
@@ -59,6 +62,15 @@ try {
             if ($sp['service']) $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $sp['service'][0],
                 'description' => $sp['service'][1], 'url' => $canonical, 'serviceType' => $sp['service'][0], 'areaServed' => 'Worldwide',
                 'provider' => ['@id' => $site . '/#organization', '@type' => 'Organization', 'name' => SMD_SITE_NAME, 'url' => $site . '/']];
+            if ($path === '/services/seo') {
+                $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => [
+                    ['@type' => 'Question', 'name' => 'What is Shopify development?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Shopify development is the process of building, customizing, and optimizing e-commerce stores on the Shopify platform. It includes theme customization, app integrations, speed optimization, and conversion rate optimization to help brands sell more online.']],
+                    ['@type' => 'Question', 'name' => 'How can Sky Mate Digital help grow my Shopify store?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sky Mate Digital builds high-converting Shopify stores, creates brand identities, runs Meta/Google/TikTok ads, and implements AI automation to help e-commerce brands scale from $10K to $100K+ per month.']],
+                    ['@type' => 'Question', 'name' => 'How long does it take to launch a Shopify store?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sky Mate Digital offers a 21-day launch guarantee for Shopify store development. Stores are built, tested, and ready to sell within three weeks.']],
+                    ['@type' => 'Question', 'name' => 'What is AI automation for e-commerce?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'AI automation for e-commerce uses tools like n8n to automate customer service, order processing, inventory management, and support ticketing—cutting operational costs and speeding up response times.']],
+                    ['@type' => 'Question', 'name' => 'Do you offer SEO services for Shopify stores?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Sky Mate Digital provides technical SEO, on-page optimization, content strategy, and link building specifically for Shopify and e-commerce brands to improve search visibility and organic traffic.']],
+                ]];
+            }
         }
     }
     if ($path === '/blog') {
