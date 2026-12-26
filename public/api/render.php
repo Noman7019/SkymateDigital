@@ -106,11 +106,18 @@ try {
                 'publisher' => $org, 'articleSection' => $p['category'], 'keywords' => implode(', ', $p['tags'] ?? []),
                 'wordCount' => str_word_count(strip_tags($p['content'])), 'url' => $canonical];
             $jsonld[] = $crumbs([['Home', $site . '/'], ['Blog', $site . '/blog'], [$p['title'], $canonical]]);
+            $crawlerBlock = smd_render_crawler_blocks((string)$p['content']);
+            if (!empty($crawlerBlock['faqs'])) {
+                $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => [
+                    '@type' => 'Question', 'name' => $f['question'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+                ], $crawlerBlock['faqs'])];
+            }
             $body = '<main class="smd-ssr"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a></nav><article>'
                 . '<h1>' . h($p['title']) . '</h1>'
                 . '<p>By ' . h(($p['author']['name'] ?? '') ?: SMD_DEFAULT_AUTHOR) . ' · <time datetime="' . h($p['publishedAt']) . '">' . h(substr($p['publishedAt'], 0, 10)) . '</time> · ' . h($p['readTime'] ?? '') . '</p>'
                 . (!empty($p['featuredImage']) ? '<img src="' . h($p['featuredImage']) . '" alt="' . h($imageAlt) . '" width="1200" height="630" />' : '')
-                . $p['content'] . '</article></main>';  // content is sanitized on save
+                . $crawlerBlock['html'] . '</article></main>';  // content is sanitized on save
         }
     } elseif (preg_match('#^/admin(/|$)#', $path)) {
         $title = 'Blog Admin | Sky Mate Digital'; $desc = 'Sky Mate Digital blog administration.'; $robots = 'noindex, nofollow';

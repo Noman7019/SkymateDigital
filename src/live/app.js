@@ -66943,6 +66943,8 @@ const yse = /(?:^|\s)(!\[(.+|:?)]\((\S+)(?:(?:\s+)["'](\S+)["'])?\))$/,
 var bse = vse;
 const wse = ({ content: t, onChange: e }) => {
     const n = S.useRef(null),
+      [smdMode, smdSetMode] = S.useState("visual"),
+      smdPreviewRef = S.useRef(null),
       r = qte({
         extensions: [
           xse.configure({ heading: { levels: [1, 2, 3] } }),
@@ -67163,12 +67165,104 @@ const wse = ({ content: t, onChange: e }) => {
               children: c.jsx(DB, { className: "w-4 h-4" }),
             }),
             c.jsxs("div", {
-              className: "ml-auto text-[11px] text-white/50 px-2",
-              children: [a, " words"],
+              className: "ml-auto flex items-center gap-1.5",
+              children: [
+                c.jsxs("div", {
+                  className: "inline-flex rounded-lg bg-[#0b1020] p-0.5 border border-white/10 text-[11px]",
+                  children: [
+                    ["visual", "Visual"],
+                    ["html", "HTML / Blocks"],
+                    ["preview", "Live Preview"],
+                  ].map(([k, lbl]) =>
+                    c.jsx("button", {
+                      type: "button",
+                      onClick: () => {
+                        if (smdMode === "html" && k === "visual" && r) {
+                          r.commands.setContent(t || "", !1);
+                        }
+                        smdSetMode(k);
+                        if (k === "preview") {
+                          setTimeout(() => {
+                            if (smdPreviewRef.current && window.__SMD_RICH_BLOG__) {
+                              smdPreviewRef.current.innerHTML = t || "";
+                              window.__SMD_RICH_BLOG__.enhanceArticle(smdPreviewRef.current);
+                            }
+                          }, 20);
+                        }
+                      },
+                      className: "px-2.5 py-1 rounded-md font-semibold transition-colors " + (smdMode === k ? "bg-[#2A62EB] text-white" : "text-white/60 hover:text-white"),
+                      children: lbl,
+                    }, k)
+                  ),
+                }),
+                c.jsxs("span", {
+                  className: "text-[11px] text-white/50 px-1.5",
+                  children: [a, " words"],
+                }),
+              ],
             }),
           ],
         }),
-        c.jsx(T4, { editor: r }),
+        c.jsxs("div", {
+          className: "flex flex-wrap items-center gap-1.5 px-2.5 py-2 bg-[#0f1526] border-b border-white/10 text-xs",
+          children: [
+            c.jsx("span", {
+              className: "text-[10px] font-bold uppercase tracking-wider text-[#60A5FA] mr-1",
+              children: "Add Rich Block:",
+            }),
+            [
+              ["chart", "Chart / Graph"],
+              ["kpi", "KPI Stats"],
+              ["gallery", "Pic / Gallery"],
+              ["table", "Table"],
+              ["callout", "Callout"],
+              ["takeaways", "Key Takeaways"],
+              ["faq", "FAQ"],
+              ["cta", "CTA Card"],
+            ].map(([kind, label]) =>
+              c.jsx("button", {
+                type: "button",
+                onClick: () => {
+                  if (!window.__SMD_RICH_BLOG__) return;
+                  window.__SMD_RICH_BLOG__.openBlockModal(kind, {
+                    uploadImage: (file) => er.uploadImage(file),
+                    onInsert: (html) => {
+                      if (smdMode === "visual" && r) {
+                        r.chain().focus().insertContent(html).run();
+                      } else {
+                        const next = (t || "") + "\n" + html;
+                        e(next);
+                        if (r) r.commands.setContent(next, !1);
+                      }
+                      Ke.success(label + " inserted");
+                    },
+                  });
+                },
+                className: "px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#2A62EB]/25 border border-white/10 hover:border-[#3B82F6]/60 text-white/85 hover:text-white text-[11px] font-medium transition-colors",
+                children: "+ " + label,
+              }, kind)
+            ),
+          ],
+        }),
+        smdMode === "visual"
+          ? c.jsx(T4, { editor: r })
+          : smdMode === "html"
+            ? c.jsx("textarea", {
+                value: t || "",
+                onChange: (ev) => e(ev.target.value),
+                rows: 18,
+                spellCheck: !1,
+                placeholder: "Edit raw HTML or rich blocks (language-smd-chart, language-smd-kpi, language-smd-table, language-smd-faq, etc.)...",
+                className: "w-full min-h-[360px] bg-[#0a0e1a] text-[#dbeafe] font-mono text-xs leading-relaxed p-4 focus:outline-none resize-y",
+              })
+            : c.jsx("div", {
+                className: "p-6 bg-[#070b16] min-h-[360px]",
+                children: c.jsx("article", {
+                  ref: smdPreviewRef,
+                  className: "prose prose-invert prose-lg max-w-none text-white/80 leading-relaxed font-sans prose-headings:font-display prose-headings:text-white prose-a:text-[#3B82F6]",
+                  dangerouslySetInnerHTML: { __html: t || "" },
+                }),
+              }),
       ],
     });
   },

@@ -174,10 +174,12 @@ function smd_read_time(string $html): string {
 
 // ---------- HTML sanitizer (allowlist) ----------
 function smd_sanitize_html(string $html): string {
-    $allowed = ['p'=>[], 'br'=>[], 'h2'=>['id'], 'h3'=>['id'], 'h4'=>['id'], 'strong'=>[], 'b'=>[], 'em'=>[], 'i'=>[], 'u'=>[], 's'=>[],
-        'blockquote'=>[], 'ul'=>[], 'ol'=>['start'], 'li'=>[], 'a'=>['href','title','target','rel'], 'img'=>['src','alt','title','width','height'],
-        'code'=>[], 'pre'=>[], 'hr'=>[], 'span'=>[], 'mark'=>[], 'sub'=>[], 'sup'=>[], 'figure'=>[], 'figcaption'=>[],
-        'table'=>[], 'thead'=>[], 'tbody'=>[], 'tr'=>[], 'th'=>['colspan','rowspan'], 'td'=>['colspan','rowspan']];
+    $allowed = ['p'=>['class'], 'br'=>[], 'h2'=>['id','class'], 'h3'=>['id','class'], 'h4'=>['id','class'], 'strong'=>[], 'b'=>[], 'em'=>[], 'i'=>[], 'u'=>[], 's'=>[],
+        'blockquote'=>['class','data-callout'], 'ul'=>['class'], 'ol'=>['start','class'], 'li'=>['class'], 'a'=>['href','title','target','rel','class'], 'img'=>['src','alt','title','width','height','class','loading'],
+        'code'=>['class'], 'pre'=>['class','data-lang'], 'hr'=>[], 'span'=>['class'], 'mark'=>[], 'sub'=>[], 'sup'=>[], 'figure'=>['class','data-gallery'], 'figcaption'=>['class'],
+        'div'=>['class','data-chart','data-kpi','data-callout','data-block','data-cta','data-gallery'], 'section'=>['class','data-block'],
+        'details'=>['class','open'], 'summary'=>['class'],
+        'table'=>['class'], 'thead'=>['class'], 'tbody'=>['class'], 'tr'=>['class'], 'th'=>['colspan','rowspan','class'], 'td'=>['colspan','rowspan','class']];
     $drop = ['script','style','iframe','object','embed','form','input','button','textarea','select','link','meta','svg','math','template','noscript'];
     if (trim($html) === '') return '';
     $doc = new DOMDocument();
@@ -241,6 +243,126 @@ function smd_is_admin(): bool {
     smd_session(); return !empty($_SESSION['admin']);
 }
 function smd_admin_enabled(): bool { $h = (string)smd_config()['admin_hash']; return $h !== '' && str_starts_with($h, '$2'); }
+
+
+// ---------- Rich block crawler renderer (SEO/AEO/GEO) ----------
+// Converts structured smd-* rich blocks (charts, KPIs, FAQs, tables, callouts, takeaways, galleries, CTAs)
+// into clean semantic HTML for search engines & AI answer engines, and extracts FAQs for FAQPage JSON-LD.
+function smd_render_crawler_blocks(string $html): array {
+    $faqs = [];
+    $renderJson = function (string $kind, string $raw) use (&$faqs): string {
+        $d = json_decode(html_entity_decode(trim($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+        if (!is_array($d)) return '';
+        if ($kind === 'chart') {
+            $title = h((string)($d['title'] ?? 'Chart'));
+            $unit = (string)($d['unit'] ?? '');
+            $labels = is_array($d['labels'] ?? null) ? $d['labels'] : [];
+            $series = is_array($d['series'] ?? null) ? $d['series'] : [];
+            if (!$series && is_array($d['values'] ?? null)) {
+                $series = [['name' => (string)($d['seriesName'] ?? 'Value'), 'values' => $d['values']]];
+            }
+            $out = '<figure><table><caption>' . $title . '</caption><thead><tr><th>Metric</th>';
+            foreach ($series as $s) $out .= '<th>' . h((string)($s['name'] ?? 'Value')) . '</th>';
+            $out .= '</tr></thead><tbody>';
+            foreach ($labels as $idx => $lbl) {
+                $out .= '<tr><td>' . h((string)$lbl) . '</td>';
+                foreach ($series as $s) {
+                    $v = $s['values'][$idx] ?? '';
+                    $out .= '<td>' . h((string)$v . $unit) . '</td>';
+                }
+                $out .= '</tr>';
+            }
+            $out .= '</tbody></table>';
+            if (!empty($d['source'])) $out .= '<figcaption>' . h((string)$d['source']) . '</figcaption>';
+            return $out . '</figure>';
+        }
+        if ($kind === 'kpi') {
+            $items = is_array($d['items'] ?? null) ? $d['items'] : (is_array($d) ? $d : []);
+            $out = '<section>' . (!empty($d['title']) ? '<h3>' . h((string)$d['title']) . '</h3>' : '') . '<dl>';
+            foreach ($items as $it) {
+                if (!is_array($it)) continue;
+                $out .= '<dt>' . h((string)($it['label'] ?? '')) . '</dt><dd>' . h((string)($it['value'] ?? ''))
+                    . (!empty($it['delta']) ? ' (' . h((string)$it['delta']) . ')' : '')
+                    . (!empty($it['note']) ? ' — ' . h((string)$it['note']) : '') . '</dd>';
+            }
+            return $out . '</dl></section>';
+        }
+        if ($kind === 'takeaways') {
+            $title = h((string)($d['title'] ?? 'Key Takeaways'));
+            $items = is_array($d['items'] ?? null) ? $d['items'] : [];
+            $out = '<section><h3>' . $title . '</h3><ul>';
+            foreach ($items as $it) $out .= '<li>' . h((string)$it) . '</li>';
+            return $out . '</ul></section>';
+        }
+        if ($kind === 'callout') {
+            $title = h((string)($d['title'] ?? ucfirst((string)($d['variant'] ?? 'Note'))));
+            $body = h((string)($d['body'] ?? ''));
+            return '<blockquote><strong>' . $title . ':</strong> ' . $body . '</blockquote>';
+        }
+        if ($kind === 'table') {
+            $headers = is_array($d['headers'] ?? null) ? $d['headers'] : [];
+            $rows = is_array($d['rows'] ?? null) ? $d['rows'] : [];
+            $out = '<table>' . (!empty($d['title']) ? '<caption>' . h((string)$d['title']) . '</caption>' : '');
+            if ($headers) {
+                $out .= '<thead><tr>';
+                foreach ($headers as $th) $out .= '<th>' . h((string)$th) . '</th>';
+                $out .= '</tr></thead>';
+            }
+            $out .= '<tbody>';
+            foreach ($rows as $r) {
+                if (!is_array($r)) continue;
+                $out .= '<tr>';
+                foreach ($r as $td) $out .= '<td>' . h((string)$td) . '</td>';
+                $out .= '</tr>';
+            }
+            return $out . '</tbody></table>';
+        }
+        if ($kind === 'faq') {
+            $items = is_array($d['items'] ?? null) ? $d['items'] : [];
+            $out = '<section><h3>' . h((string)($d['title'] ?? 'Frequently Asked Questions')) . '</h3>';
+            foreach ($items as $it) {
+                $q = trim((string)($it['q'] ?? $it['question'] ?? ''));
+                $a = trim((string)($it['a'] ?? $it['answer'] ?? ''));
+                if ($q === '' || $a === '') continue;
+                $faqs[] = ['question' => $q, 'answer' => $a];
+                $out .= '<details open><summary>' . h($q) . '</summary><p>' . h($a) . '</p></details>';
+            }
+            return $out . '</section>';
+        }
+        if ($kind === 'gallery') {
+            $items = is_array($d['items'] ?? null) ? $d['items'] : [];
+            $out = '<section>';
+            foreach ($items as $it) {
+                $src = smd_clean_url($it['src'] ?? '');
+                if ($src === '') continue;
+                $alt = h((string)($it['alt'] ?? $it['caption'] ?? ''));
+                $cap = trim((string)($it['caption'] ?? ''));
+                $out .= '<figure><img src="' . h($src) . '" alt="' . $alt . '" />' . ($cap !== '' ? '<figcaption>' . h($cap) . '</figcaption>' : '') . '</figure>';
+            }
+            return $out . '</section>';
+        }
+        if ($kind === 'cta') {
+            $title = h((string)($d['title'] ?? 'Ready to grow?'));
+            $body = h((string)($d['body'] ?? ''));
+            $href = smd_clean_url($d['href'] ?? '/contact-us') ?: '/contact-us';
+            $btn = h((string)($d['buttonText'] ?? 'Book Free Strategy Call'));
+            return '<aside><h3>' . $title . '</h3><p>' . $body . '</p><p><a href="' . h($href) . '">' . $btn . '</a></p></aside>';
+        }
+        return '';
+    };
+
+    $out = preg_replace_callback(
+        '#<pre[^>]*>s*<code[^>]*class="[^"]*language-smd-(chart|kpi|takeaways|callout|table|faq|gallery|cta)[^"]*"[^>]*>(.*?)</code>s*</pre>#is',
+        fn($m) => $renderJson(strtolower($m[1]), $m[2]),
+        $html
+    );
+    $out = preg_replace_callback(
+        '#<div[^>]*data-(chart|kpi)=["\x27]([^"\x27]+)["\x27][^>]*>.*?</div>#is',
+        fn($m) => $renderJson(strtolower($m[1]), $m[2]),
+        (string)$out
+    );
+    return ['html' => (string)$out, 'faqs' => $faqs];
+}
 
 // ---------- output helpers ----------
 function h(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
