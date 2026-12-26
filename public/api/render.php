@@ -5,6 +5,7 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 require __DIR__ . '/pages.php';
+require __DIR__ . '/seo-geo.php';
 
 $shellFile = dirname(__DIR__) . '/index.html';
 $shell = (string)@file_get_contents($shellFile);
@@ -13,8 +14,8 @@ $path = rawurldecode($path);
 $site = smd_site_url();
 
 $pages = [
-    '/' => ['Shopify Development & Branding Agency | Sky Mate Digital',
-            'Sky Mate Digital builds high-converting Shopify stores, brands and AI automations that grow e-commerce revenue. Free store audit available.'],
+    '/' => ['Shopify Development, Branding & SEO Agency in Dubai & Pakistan | Sky Mate Digital',
+            'Sky Mate Digital is a Dubai & Pakistan based Shopify agency for store development, branding, AI & CRM automation, SEO, AEO, GEO, speed and CRO. Free audit.'],
     '/about' => ['About Us | Sky Mate Digital', 'Meet Sky Mate Digital: an e-commerce growth agency helping Shopify brands design, launch and scale.'],
     '/services' => ['Services | Sky Mate Digital', 'Shopify store development, branding, paid campaigns, organic growth and store automation services from Sky Mate Digital.'],
     '/contact-us' => ['Contact Us | Sky Mate Digital', 'Get in touch with Sky Mate Digital for a free Shopify store audit or to discuss your next e-commerce project.'],
@@ -50,7 +51,7 @@ try {
     if (isset($pages[$path])) {
         [$title, $desc] = $pages[$path];
         if ($path === '/terms-condition') $canonical = $site . '/terms-of-service';
-        if ($path === '/') { $jsonld[] = ['@context' => 'https://schema.org'] + $org; $jsonld[] = smd_website_ld($site); }
+        if ($path === '/') { $jsonld[] = smd_home_graph($site, $org); }
         if ($sp = smd_static_page($path)) {
             $body = '<main class="smd-ssr"><h1>' . h($sp['h1']) . '</h1>' . $sp['html'] . '</main>' . smd_static_nav();
             if ($sp['crumb']) {
@@ -129,7 +130,11 @@ if ($title === '') { echo $shell; exit; }
 
 // strip existing SEO tags from the shell, then inject ours
 $shell = preg_replace('#<title>.*?</title>\s*#s', '', $shell);
-$shell = preg_replace('#\s*<meta\s+(name|property)="(description|og:[^"]+|twitter:[^"]+)"[^>]*>#i', '', $shell);
+// Drop shell-level SEO tags that this renderer re-emits (canonical, llms.txt alternate, JSON-LD) to avoid duplicates.
+$shell = preg_replace('#\s*<link\s+rel="canonical"[^>]*>#i', '', $shell);
+$shell = preg_replace('#\s*<link\s+rel="alternate"\s+type="text/plain"[^>]*>#i', '', $shell);
+$shell = preg_replace('#\s*<script\s+type="application/ld\+json">.*?<\/script>#is', '', $shell);
+$shell = preg_replace('#\s*<meta\s+(name|property)="(description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>#i', '', $shell);
 $head = '<title>' . h($title) . "</title>\n"
     . '<meta name="description" content="' . h($desc) . '" />' . "\n"
     . '<meta name="robots" content="' . h($robots) . '" />' . "\n"
@@ -145,6 +150,7 @@ $head = '<title>' . h($title) . "</title>\n"
     . '<meta name="twitter:title" content="' . h($title) . '" />' . "\n"
     . '<meta name="twitter:description" content="' . h($desc) . '" />' . "\n"
     . '<meta name="twitter:image" content="' . h($image) . '" />' . "\n"
+    . '<link rel="alternate" type="text/plain" title="LLMs.txt" href="' . h($site) . '/llms.txt" />' . "\n"
     . $extraHead;
 foreach ($jsonld as $j) $head .= '<script type="application/ld+json">' . json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "</script>\n";
 $shell = preg_replace('#</head>#i', $head . '</head>', $shell, 1);
@@ -153,5 +159,9 @@ if ($body !== '') {
     // shift) and removed by the app after mount; without JS (crawlers, AI bots) it is shown normally.
     $style = '<script>document.documentElement.className+=" smd-js"</script><style>.smd-js #smd-ssr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#smd-ssr nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.smd-ssr{max-width:820px;margin:0 auto;padding:120px 20px 60px;font-family:Inter,system-ui,sans-serif;color:#111;line-height:1.7}.smd-ssr img{max-width:100%;height:auto;border-radius:12px}.smd-ssr h1{font-size:2.2rem;line-height:1.2}</style>';
     $shell = str_replace('<div id="root"></div>', $style . '<div id="root"></div><div id="smd-ssr">' . $body . '</div>', $shell);
+}
+// Crawlable <noscript> overview + FAQ for non-JS crawlers / answer engines (homepage only).
+if ($path === '/' && $status === 200) {
+    $shell = str_replace('</body>', smd_noscript_block($site) . "\n</body>", $shell);
 }
 echo $shell;

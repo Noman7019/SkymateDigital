@@ -105,7 +105,7 @@ function smd_static_page(string $path): ?array {
 function smd_org_extra(string $site): array {
     return ['@type' => ['Organization', 'ProfessionalService'], 'logo' => ['@type' => 'ImageObject', 'url' => $site . '/logo-512.png', 'width' => 512, 'height' => 512],
         'image' => $site . '/og-image.png', 'sameAs' => SMD_SAME_AS,
-        'founder' => ['@type' => 'Person', 'name' => 'Noman Rashid', 'jobTitle' => 'CEO']];
+        'founder' => ['@type' => 'Person', 'name' => 'Furqan Ahmed', 'jobTitle' => 'CEO & Co-founder']];
 }
 function smd_website_ld(string $site): array {
     return ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => $site . '/#website', 'url' => $site . '/', 'name' => SMD_SITE_NAME,
