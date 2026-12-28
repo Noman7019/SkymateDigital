@@ -97,7 +97,7 @@ function HeroVisual({ kind, chips }) {
 }
 const VIS_TITLE = {
   auto: "automation run", web: "site preview", brand: "brand system", seo: "search & AI answers",
-  speed: "page speed", cro: "conversion funnel", ads: "campaign results", about: "sky mate digital",
+  speed: "page speed", cro: "conversion funnel", ads: "campaign dashboard", about: "sky mate digital",
   work: "recent launches", contact: "new conversation", services: "your growth stack",
 };
 function renderVis(kind) {
@@ -130,7 +130,7 @@ function renderVis(kind) {
       return (
         <div className="sm3-speed">
           <svg viewBox="0 0 120 70" className="sm3-gauge"><path d="M10 64a50 50 0 0 1 100 0" className="sm3-g-bg" /><path d="M10 64a50 50 0 0 1 100 0" className="sm3-g-fg" /></svg>
-          <div className="sm3-speed-n">95<small>score</small></div>
+          <div className="sm3-speed-n">Fast<small>goal</small></div>
           <div className="sm3-speed-m"><span>LCP <b>&lt; 2.5s</b></span><span>CLS <b>&lt; 0.1</b></span><span>INP <b>&lt; 200ms</b></span></div>
         </div>
       );
