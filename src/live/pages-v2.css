@@ -99,6 +99,8 @@
 /* portfolio / about / services */
 .sm3-workvis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sm3-workvis > div { aspect-ratio: 4 / 3; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; background: linear-gradient(150deg, rgba(37, 99, 235, 0.45), rgba(15, 32, 70, 0.9)); border: 1px solid rgba(96, 165, 250, 0.25); animation: sm3-float 4.5s ease-in-out infinite; }
+.sm3-workvis > div { position: relative; overflow: hidden; }
+.sm3-workvis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .sm3-workvis i { display: block; height: 7px; border-radius: 4px; background: rgba(226, 236, 255, 0.55); }
 .sm3-vis-about .sm3-vis-body, .sm3-vis-services .sm3-vis-body { min-height: 170px; }
 

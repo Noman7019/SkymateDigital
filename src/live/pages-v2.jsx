@@ -47,7 +47,7 @@ function usePageSetup() {
 }
 
 // ---- Shared page parts ---------------------------------------------------------------------------
-function PageHero({ eyebrow, title, accent, lead, kind = "auto", chips, primary, secondary }) {
+function PageHero({ eyebrow, title, accent, lead, kind = "auto", chips, primary, secondary, images }) {
   const [ready, setReady] = useS(false);
   useE(() => { const r = requestAnimationFrame(() => setReady(true)); return () => cancelAnimationFrame(r); }, []);
   const p = primary || { label: "Book Free 60-Min Automation Call", href: "/contact-us#book" };
@@ -71,19 +71,19 @@ function PageHero({ eyebrow, title, accent, lead, kind = "auto", chips, primary,
             </Magnetic>
           </div>
         </div>
-        <HeroVisual kind={kind} chips={chips} />
+        <HeroVisual kind={kind} chips={chips} images={images} />
       </div>
     </section>
   );
 }
 
 // Code-drawn hero visuals: one per kind of page, no stock photos.
-function HeroVisual({ kind, chips }) {
+function HeroVisual({ kind, chips, images }) {
   return (
     <div className={`sm3-vis sm3-vis-${kind}`} aria-hidden="true">
       <div className="sm3-vis-card">
         <div className="sm3-vis-top"><span /><span /><span /><b>{VIS_TITLE[kind] || "skymate · live"}</b></div>
-        <div className="sm3-vis-body">{renderVis(kind)}</div>
+        <div className="sm3-vis-body">{renderVis(kind, images)}</div>
         {chips && chips.length ? (
           <div className="sm3-chips">
             {chips.map((c, i) => (
@@ -100,7 +100,7 @@ const VIS_TITLE = {
   speed: "page speed", cro: "conversion funnel", ads: "campaign dashboard", about: "sky mate digital",
   work: "recent launches", contact: "new conversation", services: "your growth stack",
 };
-function renderVis(kind) {
+function renderVis(kind, images) {
   switch (kind) {
     case "web":
       return (
@@ -151,7 +151,11 @@ function renderVis(kind) {
       );
     case "work":
       return (
-        <div className="sm3-workvis">{[0, 1, 2, 3].map((k) => <div key={k} style={{ animationDelay: `${k * 0.3}s` }}><i className="sm3-w70" /><i className="sm3-w50" /></div>)}</div>
+        <div className="sm3-workvis">{[0, 1, 2, 3].map((k) => (
+          <div key={k} style={{ animationDelay: `${k * 0.3}s` }}>
+            {images && images[k] ? <img src={images[k].image} alt="" loading="eager" decoding="async" /> : <><i className="sm3-w70" /><i className="sm3-w50" /></>}
+          </div>
+        ))}</div>
       );
     case "contact":
       return (
@@ -709,7 +713,7 @@ function PortfolioPage({ portfolio }) {
       <PageHero eyebrow="Portfolio" kind="work" title="Work we have" accent="launched"
         lead="Websites, online stores, automations and content we have shipped with clients across the globe."
         chips={["Websites and stores", "AI automation", "Branding and content"]}
-        secondary={{ label: "See content work", href: "/content-creation" }} />
+        secondary={{ label: "See content work", href: "/content-creation" }} images={(portfolio || []).slice(0, 4)} />
       <section className="sm3-sec">
         <div className="sm2-wrap">
           <div className="sm3-feat">
