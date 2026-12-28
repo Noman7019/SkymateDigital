@@ -14,8 +14,8 @@ $path = rawurldecode($path);
 $site = smd_site_url();
 
 $pages = [
-    '/' => ['Shopify Development, Branding & SEO Agency in Dubai & Pakistan | Sky Mate Digital',
-            'Sky Mate Digital is a Dubai & Pakistan based Shopify agency for store development, branding, AI & CRM automation, SEO, AEO, GEO, speed and CRO. Free audit.'],
+    '/' => ['AI Automation & Digital Marketing Agency in Dubai | Sky Mate Digital',
+            'Sky Mate Digital automates businesses and helps them excel: AI assistants, WhatsApp & workflow automation, CRM, paid ads, SEO/AEO/GEO and websites. Book a free call.'],
     '/about' => ['About Us | Sky Mate Digital', 'Meet Sky Mate Digital: an e-commerce growth agency helping Shopify brands design, launch and scale.'],
     '/services' => ['Services | Sky Mate Digital', 'Shopify store development, branding, paid campaigns, organic growth and store automation services from Sky Mate Digital.'],
     '/contact-us' => ['Contact Us | Sky Mate Digital', 'Get in touch with Sky Mate Digital for a free Shopify store audit or to discuss your next e-commerce project.'],

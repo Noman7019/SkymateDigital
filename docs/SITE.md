@@ -95,3 +95,20 @@ Back up the current `public_html/.htaccess` before the first deploy.
 - Videos in `public/assets` were re-encoded with ffmpeg (720p/1280 long side, H.264 crf 28, `+faststart`, AAC 96k when there is audio). Each has a `<name>-poster.webp`. The original large PNG/JPGs stay next to their `.webp` versions as fallbacks.
 - `render.php` + `api/pages.php` add crawlable copy for every main page, placed outside `#root` (hidden when JS runs, removed after mount, so no CLS). They also emit JSON-LD: Organization+ProfessionalService (square `/logo-512.png`, sameAs), WebSite, Service, BreadcrumbList.
 - PHP errors are never displayed; they go to `<data dir>/php-errors.log`, which is denied to the web. Uploads are rejected above 4000×4000 and downscaled to fit 1920px (needs GD).
+
+## Home page redesign (2026-12-28, branch `redesign-ai-automation-2026-12`)
+Positioning: AI Automation & Digital Marketing Agency for all businesses ("We automate businesses and help them excel").
+
+- `src/live/home-v2.jsx` + `src/live/home-v2.css`: the new home page. `app.js` imports `makeHome` and calls it with the bundle's own React (`S`),
+  so the file uses classic JSX (`/** @jsx h */`) and must not import React itself. No Tailwind is compiled at build, so all styles are in home-v2.css (prefix `sm2-`).
+  Sections: hero (kinetic headline, video slot), tool marquee, 3D wireframe globe with orbiting services (canvas, no extra library), pinned automation flowchart
+  with industry switcher, the 5-step "How we work" process (data `qs` from app.js), drag before/after slider, services, founder, proof (stats `KU`, portfolio `Ox`,
+  testimonials `ik`, NoblTravel), and the existing Calendly + Web3Forms block `YW` (unchanged, so the CRM mirroring keeps working). Lenis smooth scroll starts here (not on /admin).
+- Settings at the top of home-v2.jsx: `HERO_VIDEO_URL` (MP4, YouTube or Vimeo link), `HERO_VIDEO_POSTER`, `FOUNDER_PHOTO`.
+- Fluid cursor colour is royal blue (`#2563EB`). Noman Rashid's role is "Founder" everywhere (team list, blog author default, DB migration `authors_v4`).
+- Chatbot (`src/live/crm-chatbot.js` part 4): new UI; answers from `public/api/chat.php` (Gemini `gemini-2.5-flash`), with the built-in answers as fallback.
+  The CRM posting (parts 1-3 and the chat lead form) is unchanged.
+- Gemini key: never in git or the browser. `chat.php` reads env `GEMINI_API_KEY`, else `<parent of public_html>/smd-secrets/gemini.php`
+  (`<?php return ['gemini_api_key' => '...'];`), else `gemini_api_key` in `api/config.php`. Easiest: add GitHub secret `GEMINI_API_KEY`;
+  the deploy workflow then uploads `/smd-secrets/gemini.php` next to public_html. Or create that file in hPanel File Manager.
+  Rate limit: 30 chat messages per IP per 10 minutes.

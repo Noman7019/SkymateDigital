@@ -1,3 +1,4 @@
+import { makeHome as smdMakeHome } from "./home-v2.jsx";
 // ---- Sky Mate Digital: blog API client (injected by scripts/patch_blog.py) ----
 const __SMD_API = "/api/blog.php";
 const __smdPoster = (src) => String(src).replace(/\.mp4$/, "-poster.webp");
@@ -25472,7 +25473,7 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
         initial: { y: -100 },
         animate: { y: 0 },
         transition: { duration: 0.6, ease: [0.25, 0.4, 0.25, 1] },
-        className: `fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${e ? "bg-[#2a62eb4a] backdrop-blur-xl border-b border-border shadow-sm" : "bg-transparent"}`,
+        className: `fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${e ? "bg-[#060D1F]/85 backdrop-blur-xl border-b border-white/10 shadow-sm" : "bg-transparent"}`,
         children: [
           c.jsx("div", {
             className: "w-full px-4 md:px-12 lg:px-20",
@@ -31918,7 +31919,7 @@ function C1(t = {}, e = []) {
 C1.globalOptions = void 0;
 const qW = [
     { name: "Furqan Ahmed", role: "CEO & Co-founder", image: "/assets/furqan-ahmed.webp" },
-    { name: "Noman Rashid", role: "Social Media Manager", image: nW },
+    { name: "Noman Rashid", role: "Founder", image: nW },
     { name: "Hasnain Ahmed", role: "Business Manager", image: sW },
     { name: "Tayaba Jadoon", role: "Social media Specialist", image: uW },
     { name: "Fiza Naeem", role: "Copy Writer Specialist", image: iW },
@@ -40979,7 +40980,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       ],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -41020,7 +41021,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       tags: ["AI", "Automation", "Workflows", "Productivity", "Make.com"],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -41057,7 +41058,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       tags: ["SEO", "Content Marketing", "Conversion Rate", "Copywriting"],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -41095,7 +41096,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       tags: ["Paid Ads", "Growth", "Meta Ads", "Google Ads", "Analytics"],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -41124,7 +41125,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       tags: ["UI/UX", "Product Design", "Figma", "Mobile App", "Frontend"],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -41163,7 +41164,7 @@ const kG = "/assets/automation-Dz_G8EW7.jpg",
       ],
       author: {
         name: "Noman Rashid",
-        role: "Social Media Manager",
+        role: "Founder",
         avatar:
           "/assets/author-nr.svg",
       },
@@ -67283,7 +67284,7 @@ const wse = ({ content: t, onChange: e }) => {
       [E, C] = S.useState("<p>Write your article content here...</p>"),
       [N, A] = S.useState(""),
       [M, I] = S.useState("Noman Rashid"),
-      [L, _] = S.useState("Social Media Manager"),
+      [L, _] = S.useState("Founder"),
       [j, Y] = S.useState(
         "/assets/author-nr.svg",
       ),
@@ -68065,6 +68066,11 @@ const wse = ({ content: t, onChange: e }) => {
           }),
         });
   },
+  smdHomeC = { c: null },
+  smdHome = () => {
+    smdHomeC.c || (smdHomeC.c = smdMakeHome(S));
+    return c.jsx(smdHomeC.c, { data: { stats: KU, steps: qs, portfolio: Ox, testimonials: ik, ContactBlock: YW } });
+  },
   smdSG = (t) => {
     const [e, n] = S.useState(!1);
     return (
@@ -68096,7 +68102,7 @@ const wse = ({ content: t, onChange: e }) => {
               COLOR_UPDATE_SPEED: 10,
               SHADING: !0,
               RAINBOW_MODE: !1,
-              COLOR: "#A855F7",
+              COLOR: "#2563EB",
             }),
             c.jsx(mI, {
               children: c.jsxs(qw, {
@@ -68119,7 +68125,7 @@ const wse = ({ content: t, onChange: e }) => {
                     element: c.jsx(X9, {
                       children: c.jsxs(qw, {
                         children: [
-                          c.jsx(Ie, { path: "/", element: c.jsx(mH, {}) }),
+                          c.jsx(Ie, { path: "/", element: c.jsx(smdHome, {}) }),
                           c.jsx(Ie, { path: "/about", element: c.jsx(SH, {}) }),
                           c.jsx(Ie, {
                             path: "/portfolio",

@@ -5,6 +5,7 @@ declare(strict_types=1);
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'pages.php') { http_response_code(404); exit; }
 
 // Social profiles the site itself links to (footer).
+const SMD_CALENDLY_URL = 'https://calendly.com/smdigital7019/new-meeting';
 const SMD_SAME_AS = [
     'https://www.instagram.com/skymatedigital/',
     'https://www.facebook.com/profile.php?id=61562659003504',
@@ -26,13 +27,16 @@ function smd_static_page(string $path): ?array {
     $L = fn(array $items) => '<ul>' . implode('', array_map(fn($i) => '<li>' . h($i) . '</li>', $items)) . '</ul>';
     $cta = '<p><a href="/contact-us">Get a free store audit</a> · <a href="/services">Explore our services</a></p>';
     switch ($path) {
-    case '/': return ['h1' => "Your Shopify Store Is Leaking Sales. We'll Find the Leaks Free and Fixed in 21 Days.", 'crumb' => null, 'service' => null,
-        'html' => $P('Get a free conversion audit from Shopify experts. Zero risk, zero fluff - just a clear roadmap to more revenue.',
-            'Most Shopify brands doing $10K–$100K/month are leaking sales through weak offers, slow pages, and creative that stopped converting. Our free audit shows you the exact leaks. Our team plugs them.')
-            . '<h2>What we do</h2>' . $L(['Shopify store development: high-converting stores built for speed, scalability and conversions',
-                'Brand identity & branding: logos, packaging and creative systems that make a brand impossible to scroll past',
-                'AI automation: AI-driven customer service and workflow automation for e-commerce'])
-            . '<h2>A process built for clarity and speed.</h2>' . $L(['Free consultation', 'Discover the product', 'Wireframe & production', 'Prototype & launch']) . $cta];
+    case '/': return ['h1' => 'We automate businesses and help them excel.', 'crumb' => null, 'service' => null,
+        'html' => $P('Sky Mate Digital is an AI Automation and Digital Marketing Agency in Dubai. AI assistants, WhatsApp and workflow automation, paid ads, SEO and websites from one team, for businesses in every industry.',
+            'Book a free strategy call, or start with Business Automation in 60 Minutes: pick one repetitive task and we map it with you and switch on an automation that handles it.')
+            . '<h2>Automation</h2>' . $L(['Business Automation in 60 Minutes', 'AI Assistants', 'WhatsApp Automation', 'Chatbot Automation', 'Excel & Workflow Automation', 'CRM & Lead Pipelines', 'E-commerce Automation'])
+            . '<h2>Marketing & Growth</h2>' . $L(['Performance Marketing & Paid Ads', 'SEO / AEO / GEO (AI Search Optimization)', 'Social Media & Content Strategy', 'Creative & Brand Systems'])
+            . '<h2>Web & E-commerce</h2>' . $L(['High-Converting Website Development', 'E-commerce / Online Store Development'])
+            . '<h2>How we work</h2>' . $L(['Discovery call', 'Scope & strategy', 'Design & wireframes', 'Build & iterate', 'Launch & support'])
+            . '<h2>Founder</h2>' . $P('Sky Mate Digital was founded by Noman Rashid.')
+            . '<h2>Proof</h2>' . $P('250+ projects delivered, 15+ regions served and 4.7+ client ratings. Case study: AI customer service automation for NoblTravel, a high-volume e-commerce store.')
+            . '<p><a href="' . SMD_CALENDLY_URL . '">Book a free strategy call</a> · <a href="/services">Explore our services</a> · <a href="https://wa.me/971588621413">WhatsApp us</a></p>'];
     case '/about': return ['h1' => 'Brand it, sell it, scale it', 'crumb' => 'About', 'service' => null,
         'html' => $P('A growth partner for ecommerce brands worldwide — Shopify & Amazon builds, performance media buying, and branding that converts.')
             . '<h2>From Startup to Strategic Partner</h2>' . $P('Founded with a passion for ecommerce, Sky mate digital has a history of delivering excellence — evolving, adapting, and aiming to exceed expectations. Ensuring customer satisfaction is our foremost priority.',
@@ -105,7 +109,7 @@ function smd_static_page(string $path): ?array {
 function smd_org_extra(string $site): array {
     return ['@type' => ['Organization', 'ProfessionalService'], 'logo' => ['@type' => 'ImageObject', 'url' => $site . '/logo-512.png', 'width' => 512, 'height' => 512],
         'image' => $site . '/og-image.png', 'sameAs' => SMD_SAME_AS,
-        'founder' => ['@type' => 'Person', 'name' => 'Furqan Ahmed', 'jobTitle' => 'CEO & Co-founder']];
+        'founder' => [['@type' => 'Person', 'name' => 'Noman Rashid', 'jobTitle' => 'Founder'], ['@type' => 'Person', 'name' => 'Furqan Ahmed', 'jobTitle' => 'CEO & Co-founder']]];
 }
 function smd_website_ld(string $site): array {
     return ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => $site . '/#website', 'url' => $site . '/', 'name' => SMD_SITE_NAME,

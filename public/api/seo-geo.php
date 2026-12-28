@@ -9,43 +9,48 @@ const SMD_CALENDLY = 'https://calendly.com/smdigital7019/new-meeting';
 /** Direct-answer Q&A pairs used by FAQPage JSON-LD, the <noscript> block and llms.txt. */
 function smd_faq_items(): array {
     return [
-    ['What does Sky Mate Digital do?', 'Sky Mate Digital is a Dubai and Pakistan based e-commerce growth agency. It builds high-converting Shopify stores, creates brand identities, and delivers AI automation, Shopify SEO, speed optimization and conversion rate optimization. The team also works on Amazon storefronts and performance media across Meta, Google and TikTok for ecommerce brands worldwide.'],
-    ['Where is Sky Mate Digital based?', 'Sky Mate Digital is based in Dubai and Pakistan and serves clients worldwide. Its Dubai office is at RAG Tower Business Center, Al Barsha, Dubai, UAE. You can reach the team on WhatsApp (UAE) at +971 58 862 1413, by phone in Pakistan at +92 300 0968859, or by email at contact@skymatedigitals.com.'],
-    ['What Shopify services does Sky Mate Digital offer?', 'Sky Mate Digital offers Shopify store development, brand identity and branding, AI automation, Shopify SEO with AEO and GEO, speed optimization, and conversion rate optimization. Store builds include custom design, theme customization, mobile-first UX, GA4 and analytics setup, technical SEO, app integration and automation, so the store is fast, secure and ready to grow.'],
-    ['How does Sky Mate Digital\'s project process work?', 'The process has four steps: a free consultation, discovering the product, wireframe and production, and prototype and launch. Sky Mate Digital also offers a free store or conversion audit that shows where a Shopify store is leaking sales, followed by a clear roadmap. On business days the team typically replies to enquiries within 24 hours.'],
-    ['Does Sky Mate Digital offer AI and CRM automation?', 'Yes. Sky Mate Digital builds AI-driven customer service and workflow automation for e-commerce, including n8n and Zapier automations, GoHighLevel and custom CRM pipelines, website AI chatbots, WhatsApp or voice receptionists, and automated lead capture, alerts and follow-ups. One implementation automated customer support for NoblTravel, a high-volume e-commerce store.'],
-    ['Does Sky Mate Digital provide SEO, AEO and GEO services?', 'Yes. Sky Mate Digital provides Shopify SEO for Google, AEO (Answer Engine Optimization) for featured snippets, People Also Ask and voice search, and GEO (Generative Engine Optimization) for AI citations in tools such as ChatGPT and Perplexity. The work covers technical SEO, on-page optimization, content and FAQ schema, and off-page SEO, and starts with a free SEO audit.'],
-    ['How can I book a free consultation with Sky Mate Digital?', 'You can book a free consultation on Calendly at https://calendly.com/smdigital7019/new-meeting, send the contact form at https://skymatedigital.com/contact-us, email contact@skymatedigitals.com, or message the team on WhatsApp at +971 58 862 1413. You can also request a free quote through the Sky Mate Digital Assistant chat on the website.'],
-    ['How long does it take to launch a Shopify store with Sky Mate Digital?', 'Sky Mate Digital describes a 21-day timeline for Shopify store work: its homepage says store sales leaks are found for free and fixed in 21 days, and its FAQ states stores are built, tested and ready to sell within three weeks. The exact timeline depends on scope, so confirm it during the free consultation.'],
-    ['Does Sky Mate Digital work with brands outside the UAE and Pakistan?', 'Yes. Sky Mate Digital describes itself as a Dubai and Pakistan based growth partner for ecommerce brands worldwide, trusted by clients worldwide. It helps global brands launch and scale on Shopify and Amazon, run performance media across Meta, Google and TikTok, and build brand identities that convert, with one accountable team working end to end.'],
-    ['What do Sky Mate Digital\'s speed optimization and CRO services include?', 'Speed optimization starts with an audit using PageSpeed Insights, GTmetrix, WebPageTest and Core Web Vitals, followed by image optimization, code minification, caching, CDN and app cleanup. CRO includes heatmap and session-recording analysis, A/B testing, and UX fixes for product pages, checkout and mobile. Both services begin with a free audit.'],
+    ['What does Sky Mate Digital do?', 'Sky Mate Digital is an AI Automation and Digital Marketing Agency based in Dubai. It automates businesses and helps them grow: AI assistants, WhatsApp and chatbot automation, Excel and workflow automation, CRM and lead pipelines, e-commerce automation, performance marketing and paid ads, SEO, AEO and GEO, social media and content strategy, creative and brand systems, and high-converting websites and online stores. It works with businesses in every industry.'],
+    ['Where is Sky Mate Digital based?', 'Sky Mate Digital is based in Dubai and serves clients worldwide. Its office is at RAG Tower Business Center, Al Barsha, Dubai, UAE. You can reach the team on WhatsApp (UAE) at +971 58 862 1413, by phone in Pakistan at +92 300 0968859, or by email at contact@skymatedigitals.com.'],
+    ['What is Business Automation in 60 Minutes?', 'Business Automation in 60 Minutes is a focused session with Sky Mate Digital: you pick one repetitive task, the team maps it with you and switches on an automation that handles it, using tools such as n8n, Make, Zapier, WhatsApp and your CRM. Typical first automations are WhatsApp auto-replies, website form to CRM alerts, booking reminders and self-updating reports. You can book a free call on Calendly.'],
+    ['How does Sky Mate Digital\'s project process work?', 'The process has five steps: a discovery call, scope and strategy, design and wireframes, build and iterate with live previews, and launch and support. On business days the team typically replies to enquiries within 24 hours.'],
+    ['Does Sky Mate Digital offer AI and CRM automation?', 'Yes. Sky Mate Digital builds AI assistants, website and WhatsApp chatbots, n8n, Make and Zapier workflows, GoHighLevel and custom CRM pipelines, and automated lead capture, alerts, bookings and follow-ups. One implementation automated customer support for NoblTravel, a high-volume e-commerce store.'],
+    ['Does Sky Mate Digital provide SEO, AEO and GEO services?', 'Yes. Sky Mate Digital provides SEO for Google, AEO (Answer Engine Optimization) for featured snippets, People Also Ask and voice search, and GEO (Generative Engine Optimization) for AI citations in tools such as ChatGPT and Perplexity. The work covers technical SEO, on-page optimization, content and FAQ schema, and off-page SEO, and starts with a free SEO audit.'],
+    ['Does Sky Mate Digital run paid ads?', 'Yes. Sky Mate Digital runs performance marketing and paid ads across Meta, Google and TikTok, with conversion tracking through Google Tag Manager and GA4 and leads sent straight into your CRM.'],
+    ['How can I book a free consultation with Sky Mate Digital?', 'You can book a free strategy call on Calendly at https://calendly.com/smdigital7019/new-meeting, send the contact form at https://skymatedigital.com/contact-us, email contact@skymatedigitals.com, or message the team on WhatsApp at +971 58 862 1413. You can also request a free quote through the Sky Mate Digital Assistant chat on the website.'],
+    ['Does Sky Mate Digital only work with e-commerce brands?', 'No. Sky Mate Digital works with service businesses, real estate, agencies, online stores and other industries. E-commerce and online store development is one service among many.'],
+    ['Who founded Sky Mate Digital?', 'Sky Mate Digital was founded by Noman Rashid, who leads the agency\'s automation, paid media and growth work.'],
     ];
 }
 
-/** Services offered, as listed on /services (plus media buying described on /about). */
+/** Services offered (home page and service pages). */
 function smd_service_catalog(string $site): array {
     return [
-        ['Shopify Store Development', '/services/store-development', 'Building high-converting Shopify stores designed to grow your business and maximise sales.'],
-        ['Brand Identity & Branding', '/services/add-branding', 'Building memorable brands that inspire trust, recognition, and long-term business growth.'],
-        ['AI Automation for E-commerce', '/services/ai-automation', 'AI-driven customer service and end-to-end business automation systems for high-volume e-commerce.'],
-        ['Shopify SEO, AEO & GEO', '/services/seo', 'Technical SEO, on-page work, AEO and GEO so more customers find your store in Google and AI answers.'],
-        ['Shopify Speed Optimization', '/services/speed-optimization', 'Shopify store speed optimization for better UX, SEO, and conversions.'],
-        ['Shopify Conversion Rate Optimization', '/services/cro', 'CRO for Shopify stores to increase the percentage of visitors who purchase, subscribe, or add to cart.'],
-        ['Performance Media Buying', '/services', 'Performance media buying across Meta, Google and TikTok for ecommerce brands.'],
+        ['Business Automation in 60 Minutes', '/', 'A focused session where one repetitive task is mapped and an automation is switched on to handle it.'],
+        ['AI Assistants & Chatbot Automation', '/services/ai-automation', 'AI assistants and website chatbots that answer questions, qualify leads and book calls.'],
+        ['WhatsApp Automation', '/services/ai-automation', 'Instant replies, lead capture, reminders and follow-ups on WhatsApp Business.'],
+        ['Excel & Workflow Automation', '/services/ai-automation', 'Reports, sheets and approvals that update themselves with n8n, Make or Zapier.'],
+        ['CRM & Lead Pipelines', '/services/ai-automation', 'Every lead logged, tracked and followed up in GoHighLevel or a custom CRM.'],
+        ['E-commerce Automation', '/services/ai-automation', 'Order updates, cart recovery and AI customer support flows for online stores.'],
+        ['Performance Marketing & Paid Ads', '/services', 'Meta, Google and TikTok campaigns built around tracked leads and sales.'],
+        ['SEO, AEO & GEO', '/services/seo', 'Technical SEO, on-page work, AEO and GEO so more customers find you in Google and AI answers.'],
+        ['Social Media & Content Strategy', '/content-creation', 'Content plans and creative made for each platform and audience.'],
+        ['Creative & Brand Systems', '/services/add-branding', 'Logos, visual identity and brand guidelines that build trust.'],
+        ['High-Converting Website Development', '/portfolio', 'Fast, mobile-first websites with tracking, forms and chat wired in.'],
+        ['E-commerce / Online Store Development', '/services/store-development', 'Shopify and online stores designed to sell, with speed and CRO built in.'],
     ];
 }
 
 /** Homepage JSON-LD @graph: Organization/ProfessionalService, WebSite, OfferCatalog, FAQPage. */
 function smd_home_graph(string $site, array $org): array {
     $org['@type'] = ['Organization', 'ProfessionalService'];
-    $org['description'] = 'Sky Mate Digital is a Dubai and Pakistan based e-commerce growth agency building high-converting Shopify stores, brand identities, AI automations, Shopify SEO (including AEO and GEO), speed optimization and conversion rate optimization for ecommerce brands worldwide.';
+    $org['description'] = 'Sky Mate Digital is an AI Automation and Digital Marketing Agency in Dubai. It automates businesses and helps them excel with AI assistants, WhatsApp and workflow automation, CRM pipelines, paid ads, SEO, AEO and GEO, content, branding, websites and online stores, for businesses in every industry.';
     $org['areaServed'] = [
         ['@type' => 'Country', 'name' => 'United Arab Emirates'],
         ['@type' => 'City', 'name' => 'Dubai'],
         ['@type' => 'Country', 'name' => 'Pakistan'],
         'Worldwide',
     ];
-    $org['knowsAbout'] = ['Shopify store development', 'E-commerce branding', 'AI automation', 'CRM automation', 'Shopify SEO', 'Answer Engine Optimization (AEO)', 'Generative Engine Optimization (GEO)', 'Speed optimization', 'Conversion rate optimization'];
+    $org['knowsAbout'] = ['Business automation', 'AI assistants', 'WhatsApp automation', 'Chatbot automation', 'Workflow automation', 'n8n', 'CRM automation', 'Performance marketing', 'Paid ads', 'SEO', 'Answer Engine Optimization (AEO)', 'Generative Engine Optimization (GEO)', 'Social media marketing', 'Branding', 'Website development', 'E-commerce development'];
     $offers = [];
     foreach (smd_service_catalog($site) as [$name, $path, $desc]) {
         $offers[] = ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $name, 'description' => $desc, 'url' => $site . $path,
@@ -63,8 +68,8 @@ function smd_home_graph(string $site, array $org): array {
 /** Crawlable <noscript> summary for non-JS crawlers and answer engines (not shown to JS visitors). */
 function smd_noscript_block(string $site): string {
     $o = '<noscript><section class="smd-ssr" aria-label="Sky Mate Digital overview">'
-        . '<h2>Sky Mate Digital: Shopify development, branding, AI automation and SEO agency in Dubai and Pakistan</h2>'
-        . '<p>Sky Mate Digital is a Dubai and Pakistan based e-commerce growth agency serving clients worldwide. It builds high-converting Shopify stores, creates brand identities, and delivers AI automation, Shopify SEO (including AEO and GEO), speed optimization and conversion rate optimization.</p>'
+        . '<h2>Sky Mate Digital: AI Automation &amp; Digital Marketing Agency in Dubai</h2>'
+        . '<p>Sky Mate Digital automates businesses and helps them excel. Founded by Noman Rashid, the Dubai-based agency builds AI assistants, WhatsApp and workflow automation and CRM pipelines, and runs paid ads, SEO, AEO, GEO and content, for businesses in every industry worldwide.</p>'
         . '<h3>Services</h3><ul>';
     foreach (smd_service_catalog($site) as [$name, $path, $desc]) $o .= '<li><a href="' . h($path) . '">' . h($name) . '</a>: ' . h($desc) . '</li>';
     $o .= '</ul><h3>Contact</h3><ul>'
