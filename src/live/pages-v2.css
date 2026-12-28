@@ -1,7 +1,7 @@
 /* Sky Mate Digital inner pages (Dec 2026). Builds on home-v2.css (sm2-*); page parts use sm3-. */
 .sm3-hero { padding: 132px 0 84px; }
 @media (min-width: 1024px) { .sm3-hero { min-height: 0; padding: 160px 0 110px; } }
-.sm3-h1 { font-size: clamp(36px, 5.2vw, 66px); }
+.sm3-h1, .sm3 .sm3-h1 { font-size: clamp(36px, 5.2vw, 66px); margin: 16px 0 22px; }
 .sm3-hero-copy > * { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .sm3-ready .sm3-hero-copy > * { opacity: 1; transform: none; }
 .sm3-ready .sm3-hero-copy > :nth-child(2) { transition-delay: 0.08s; }
@@ -111,6 +111,10 @@
 .sm3-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8fb0e6; animation: sm3-dot 1.2s infinite; }
 .sm3-typing i:nth-child(2) { animation-delay: 0.2s; } .sm3-typing i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes sm3-dot { 50% { opacity: 0.25; transform: translateY(-3px); } }
+
+/* .sm2 p resets margins, so give stacked paragraphs their gap back */
+.sm3 .sm2-sub { margin-top: 16px; }
+.sm3 .sm2-lead { margin-top: 0; }
 
 /* sections */
 .sm3-sec { padding: 96px 0; background: var(--w); position: relative; }

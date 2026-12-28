@@ -242,8 +242,13 @@ function CtaBand({ title = "Ready to automate part of your business?", text = "B
   );
 }
 
+const EXTRA_LINKS = [
+  { t: "AI & Business Automation", d: "AI assistants, WhatsApp and chatbot automation, workflows and CRM pipelines.", i: "bolt", href: "/services/ai-automation" },
+  { t: "Speed Optimisation", d: "Faster pages that pass Core Web Vitals and keep more visitors.", i: "bolt", href: "/services/speed-optimization" },
+  { t: "Conversion Rate Optimisation", d: "Audits, A/B tests and UX fixes that turn more visitors into customers.", i: "flow", href: "/services/cro" },
+];
 function Related({ slugs }) {
-  const all = SERVICE_GROUPS.flatMap((g) => g.items);
+  const all = [...EXTRA_LINKS, ...SERVICE_GROUPS.flatMap((g) => g.items)];
   const pick = slugs.map((s) => all.find((x) => x.href === s)).filter(Boolean);
   if (!pick.length) return null;
   return (
