@@ -12,11 +12,11 @@ Sky Mate Digital (also written "Sky mate digital") serves clients worldwide from
 - [Excel & Workflow Automation](https://skymatedigital.com/services/ai-automation): Reports, sheets and approvals that update themselves with n8n, Make or Zapier.
 - [CRM & Lead Pipelines](https://skymatedigital.com/services/ai-automation): Every lead logged, tracked and followed up in GoHighLevel or a custom CRM.
 - [E-commerce Automation](https://skymatedigital.com/services/ai-automation): Order updates, cart recovery and AI customer support flows for online stores.
-- [Performance Marketing & Paid Ads](https://skymatedigital.com/services): Meta, Google and TikTok campaigns built around tracked leads and sales.
+- [Performance Marketing & Paid Ads](https://skymatedigital.com/services/paid-ads): Meta, Google and TikTok campaigns built around tracked leads and sales.
 - [SEO, AEO & GEO](https://skymatedigital.com/services/seo): Technical SEO, on-page work, AEO and GEO so more customers find you in Google and AI answers.
 - [Social Media & Content Strategy](https://skymatedigital.com/content-creation): Content plans and creative made for each platform and audience.
 - [Creative & Brand Systems](https://skymatedigital.com/services/add-branding): Logos, visual identity and brand guidelines that build trust.
-- [High-Converting Website Development](https://skymatedigital.com/portfolio): Fast, mobile-first websites with tracking, forms and chat wired in.
+- [High-Converting Website Development](https://skymatedigital.com/services/store-development): Fast, mobile-first websites with tracking, forms and chat wired in.
 - [E-commerce / Online Store Development](https://skymatedigital.com/services/store-development): Shopify and online stores designed to sell, with speed and CRO built in.
 
 ## Key pages
@@ -24,7 +24,7 @@ Sky Mate Digital (also written "Sky mate digital") serves clients worldwide from
 - [Home](https://skymatedigital.com/)
 - [About](https://skymatedigital.com/about)
 - [Services](https://skymatedigital.com/services)
-- [AI Automation and the NoblTravel case study](https://skymatedigital.com/services/ai-automation)
+- [AI & Business Automation and the NoblTravel case study](https://skymatedigital.com/services/ai-automation)
 - [Portfolio](https://skymatedigital.com/portfolio)
 - [Content Creation](https://skymatedigital.com/content-creation)
 - [Blog](https://skymatedigital.com/blog)
@@ -83,11 +83,5 @@ Sky Mate Digital was founded by Noman Rashid, who leads the agency's automation,
 
 ## More
 
-- [Full company facts (llms-full.txt)](https://skymatedigital.com/llms-full.txt)
-- [Sitemap](https://skymatedigital.com/sitemap.xml)
-- [Blog RSS](https://skymatedigital.com/blog/rss.xml)
-- [Privacy Policy](https://skymatedigital.com/privacy-policy)
-- [Terms of Service](https://skymatedigital.com/terms-of-service)
-- Instagram: https://www.instagram.com/skymatedigital/
-- Facebook: https://www.facebook.com/profile.php?id=61562659003504
-- LinkedIn: https://www.linkedin.com/company/skymatedigital/
+- Full company facts: https://skymatedigital.com/llms-full.txt
+- Sitemap: https://skymatedigital.com/sitemap.xml

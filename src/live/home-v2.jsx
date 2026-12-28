@@ -38,7 +38,7 @@ function startLenis() {
 }
 export function scrollToId(id) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) { if (id === "book") window.location.assign("/contact-us#book"); return; }
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -80 });
   else el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
 }
@@ -209,7 +209,7 @@ const SERVICE_GROUPS = [
   {
     title: "Marketing & Growth", tag: "We help you excel",
     items: [
-      { t: "Performance Marketing & Paid Ads", d: "Meta, Google and TikTok campaigns built around tracked leads and sales.", i: "ads", href: "/services" },
+      { t: "Performance Marketing & Paid Ads", d: "Meta, Google and TikTok campaigns built around tracked leads and sales.", i: "ads", href: "/services/paid-ads" },
       { t: "SEO / AEO / GEO", d: "Show up in Google, featured answers and AI tools such as ChatGPT and Perplexity.", i: "search", href: "/services/seo" },
       { t: "Social Media & Content Strategy", d: "Content plans and creative made for each platform and your audience.", i: "social", href: "/content-creation" },
       { t: "Creative & Brand Systems", d: "Logos, visual identity and brand guidelines that build trust.", i: "brand", href: "/services/add-branding" },
@@ -218,7 +218,7 @@ const SERVICE_GROUPS = [
   {
     title: "Web & E-commerce", tag: "We build what converts",
     items: [
-      { t: "High-Converting Website Development", d: "Fast, mobile-first websites with tracking, forms and chat wired in.", i: "web", href: "/portfolio" },
+      { t: "High-Converting Website Development", d: "Fast, mobile-first websites with tracking, forms and chat wired in.", i: "web", href: "/services/store-development" },
       { t: "E-commerce / Online Store Development", d: "Shopify and online stores designed to sell, with speed and CRO built in.", i: "store", href: "/services/store-development" },
     ],
   },
@@ -952,3 +952,11 @@ export function makeHome(React) {
   makeSafe();
   return HomeV2;
 }
+
+// Shared pieces for the inner pages (pages-v2.jsx). initShared runs even when the visitor lands on an inner page first.
+export function initShared(React) {
+  if (!R) { R = React; h = React.createElement; F = React.Fragment; }
+  if (Safe.prototype === undefined || !(Safe.prototype instanceof React.Component)) makeSafe();
+}
+export const getSafe = () => Safe;
+export { startLenis, Reveal, Magnetic, TiltCard, Counter, Icon, SERVICE_GROUPS, Founder, Booking, HowWeWork, ToolMarquee, waLink, WA_URL, CALENDLY_URL, openChat, dedupe };

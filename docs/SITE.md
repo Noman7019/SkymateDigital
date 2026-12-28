@@ -112,3 +112,16 @@ Positioning: AI Automation & Digital Marketing Agency for all businesses ("We au
   (`<?php return ['gemini_api_key' => '...'];`), else `gemini_api_key` in `api/config.php`. Easiest: add GitHub secret `GEMINI_API_KEY`;
   the deploy workflow then uploads `/smd-secrets/gemini.php` next to public_html. Or create that file in hPanel File Manager.
   Rate limit: 30 chat messages per IP per 10 minutes.
+
+### Inner pages redesign (2026-12-28, second pass)
+
+- `src/live/pages-v2.jsx` + `pages-v2.css` hold the new About, Services, Portfolio, Contact, AI & Business Automation and service pages
+  (store-development, add-branding, seo, speed-optimization, cro, and the new `/services/paid-ads`). They reuse the home's parts
+  exported from `home-v2.jsx` (Reveal, TiltCard, Magnetic, Founder, Booking, HowWeWork, ToolMarquee, SERVICE_GROUPS).
+- Service page copy lives in `SERVICE_PAGES` in `pages-v2.jsx`; browser-tab titles in `TITLES` there must match `public/api/render.php`.
+- Each hero visual is drawn in code (no stock photos). The old components (SH, ZH, EH, GH, Dl, mG) are still in app.js but unrouted.
+- Contact page reuses the same Calendly + Web3Forms block (YW) as the home page, so CRM posting is unchanged.
+- Navbar: "Services" now has the dropdown of service pages; "Portfolio" is a plain link. Footer and blog headings updated.
+- About page no longer shows the old timeline ("first store to cross seven figures", "50+ brands", "Industry Recognition") or the
+  awards logos, because they could not be verified. Add them back in `AboutPage` only if they are real.
+- `/services/paid-ads` is new: route in app.js, SSR case in pages.php, meta in render.php, sitemap.php, seo-geo.php, llms files.

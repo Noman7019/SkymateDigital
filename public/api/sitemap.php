@@ -6,7 +6,7 @@ header('Cache-Control: public, max-age=3600');
 $site = smd_site_url();
 const SMD_STATIC_LASTMOD = '2026-12-26';
 $static = ['/' => '1.0', '/about' => '0.7', '/services' => '0.8', '/portfolio' => '0.7', '/services/store-development' => '0.8',
-    '/services/add-branding' => '0.8', '/services/ai-automation' => '0.8', '/services/seo' => '0.9', '/services/speed-optimization' => '0.8', '/services/cro' => '0.8', '/blog' => '0.9', '/contact-us' => '0.6',
+    '/services/add-branding' => '0.8', '/services/ai-automation' => '0.8', '/services/seo' => '0.9', '/services/speed-optimization' => '0.8', '/services/cro' => '0.8', '/services/paid-ads' => '0.8', '/blog' => '0.9', '/contact-us' => '0.6',
     '/content-creation' => '0.5', '/privacy-policy' => '0.3', '/terms-of-service' => '0.3'];
 try { $posts = smd_all_posts(false); } catch (Throwable $e) { $posts = []; error_log('[smd-sitemap] ' . $e->getMessage()); }
 $latest = $posts ? max(array_map(fn($p) => $p['updatedAt'], $posts)) : gmdate('c');

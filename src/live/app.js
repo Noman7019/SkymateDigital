@@ -1,4 +1,5 @@
 import { makeHome as smdMakeHome, makeBoundary as smdMakeBoundary } from "./home-v2.jsx";
+import { makePages as smdMakePages } from "./pages-v2.jsx";
 // ---- Sky Mate Digital: blog API client (injected by scripts/patch_blog.py) ----
 const __SMD_API = "/api/blog.php";
 const __smdPoster = (src) => String(src).replace(/\.mp4$/, "-poster.webp");
@@ -25430,18 +25431,20 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
   IS = [
     { label: "About Us", to: "/about" },
     {
-      label: "Portfolio",
-      to: "/portfolio",
+      label: "Services",
+      to: "/services",
       subLinks: [
-        { label: "Store Development", to: "/services/store-development" },
+        { label: "AI & Business Automation", to: "/services/ai-automation" },
+        { label: "Paid Ads", to: "/services/paid-ads" },
+        { label: "SEO, AEO & GEO", to: "/services/seo" },
+        { label: "Websites & Stores", to: "/services/store-development" },
         { label: "Branding", to: "/services/add-branding" },
-        { label: "AI Automation", to: "/services/ai-automation" },
-        { label: "SEO", to: "/services/seo" },
         { label: "Speed Optimization", to: "/services/speed-optimization" },
         { label: "CRO", to: "/services/cro" },
+        { label: "Content Creation", to: "/content-creation" },
       ],
     },
-    { label: "Services", to: "/services" },
+    { label: "Portfolio", to: "/portfolio" },
     { label: "Blog", to: "/blog" },
     {
       label: "Policies",
@@ -25673,12 +25676,12 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
                 className:
                   "font-display text-[36px] sm:text-[48px] md:text-[72px] leading-[0.95] tracking-[-0.03em]",
                 children: [
-                  "Transforming Ideas into",
+                  "We automate businesses",
                   c.jsx("br", {}),
-                  "Profitable",
+                  "and help them",
                   c.jsx("span", {
                     className: "text-[#2A62EB]",
-                    children: " Brands.",
+                    children: " excel.",
                   }),
                 ],
               }),
@@ -32881,9 +32884,9 @@ const qW = [
                 className:
                   "font-display font-bold text-center text-white leading-[1.08] text-[38px] sm:text-[52px] lg:text-[68px] mb-6",
                 children: [
-                  "Pioneering Ecommerce excellence:",
+                  "Automation and growth,",
                   c.jsx("br", {}),
-                  "discover the",
+                  "with the",
                   " ",
                   c.jsx("span", {
                     className: "bg-clip-text text-transparent",
@@ -32904,7 +32907,7 @@ const qW = [
                 className:
                   "mx-auto mb-10 max-w-[500px] text-center text-white/70 text-[16px] sm:text-[18px] leading-[1.6]",
                 children:
-                  "Elevate your online presence with innovative solutions and strategic digital services—innovate, integrate, and grow with a team that puts your outcomes first.",
+                  "AI automation, paid ads, SEO and websites from one accountable team, for businesses in every industry.",
               }),
             }),
             c.jsx(Yt, {
@@ -41242,9 +41245,9 @@ const er = new NG(),
   TG = 6,
   AG = () => {
     pM({
-      title: "Blog & Insights | E-commerce, Web Development & AI Growth",
+      title: "Blog | AI Automation, Marketing & SEO Insights",
       description:
-        "Explore the latest insights, tactical playbooks, and case studies on scaling ecommerce stores, custom web applications, AI automation, and high-ROI media buying.",
+        "Practical guides on AI automation, paid ads, SEO, AEO and GEO, websites and growth from the Sky Mate Digital team.",
       type: "website",
     });
     const [t, e] = S.useState([]),
@@ -41329,10 +41332,10 @@ const er = new NG(),
                   className:
                     "font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]",
                   children: [
-                    "Tactical Insights for High-Growth ",
+                    "Insights to automate and grow your ",
                     c.jsx("span", {
                       className: "text-[#2A62EB]",
-                      children: "Brands.",
+                      children: "business.",
                     }),
                   ],
                 }),
@@ -41343,7 +41346,7 @@ const er = new NG(),
                   className:
                     "text-base sm:text-lg text-white/70 leading-relaxed",
                   children:
-                    "Engineering playbooks, performance marketing breakdowns, and AI automation workflows shipped by our team of operators.",
+                    "Practical guides on AI automation, paid ads, SEO, AEO and GEO, websites and growth, from the Sky Mate Digital team.",
                 }),
               ],
             }),
@@ -42123,13 +42126,13 @@ const er = new NG(),
                 c.jsx("h3", {
                   className:
                     "text-2xl sm:text-3xl font-display font-bold text-white",
-                  children: "Ready to Scale Your Brand's Digital Growth?",
+                  children: "Ready to automate and grow your business?",
                 }),
                 c.jsx("p", {
                   className:
                     "text-sm sm:text-base text-white/70 max-w-xl mx-auto",
                   children:
-                    "Book a complimentary 30-minute strategy call with our senior architects and marketing specialists.",
+                    "Book a free 60-minute automation call. We will pick one task, map it with you and show you what to automate next.",
                 }),
                 c.jsx("div", {
                   className: "pt-2",
@@ -68073,6 +68076,20 @@ const wse = ({ content: t, onChange: e }) => {
     smdHomeC.c || (smdHomeC.c = smdMakeHome(S));
     return c.jsx(smdHomeC.c, { data: { stats: KU, steps: qs, portfolio: Ox, testimonials: ik, ContactBlock: YW } });
   },
+  smdPagesC = { p: null },
+  smdP = () => smdPagesC.p || (smdPagesC.p = smdMakePages(S, { Link: he })),
+  smdAboutPg = () => c.jsx(smdP().AboutPage, { stats: KU, team: qW, steps: qs }),
+  smdPortfolioPg = () => c.jsx(smdP().PortfolioPage, { portfolio: Ox }),
+  smdServicesPg = () => c.jsx(smdP().ServicesPage, { steps: qs }),
+  smdContactPg = () => c.jsx(smdP().ContactPage, { ContactBlock: YW }),
+  smdAutomationPg = () => c.jsx(smdP().AutomationPage, {}),
+  smdSvc = (slug) => () => c.jsx(smdP().ServicePage, { slug, portfolio: Ox }),
+  smdStorePg = smdSvc("store-development"),
+  smdBrandPg = smdSvc("add-branding"),
+  smdSeoPg2 = smdSvc("seo"),
+  smdSpeedPg2 = smdSvc("speed-optimization"),
+  smdCroPg2 = smdSvc("cro"),
+  smdAdsPg = smdSvc("paid-ads"),
   smdSG = (t) => {
     const [e, n] = S.useState(!1);
     return (
@@ -68128,18 +68145,18 @@ const wse = ({ content: t, onChange: e }) => {
                       children: c.jsxs(qw, {
                         children: [
                           c.jsx(Ie, { path: "/", element: c.jsx(smdHome, {}) }),
-                          c.jsx(Ie, { path: "/about", element: c.jsx(SH, {}) }),
+                          c.jsx(Ie, { path: "/about", element: c.jsx(smdAboutPg, {}) }),
                           c.jsx(Ie, {
                             path: "/portfolio",
-                            element: c.jsx(ZH, {}),
+                            element: c.jsx(smdPortfolioPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/services",
-                            element: c.jsx(EH, {}),
+                            element: c.jsx(smdServicesPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/contact-us",
-                            element: c.jsx(GH, {}),
+                            element: c.jsx(smdContactPg, {}),
                           }),
                           c.jsx(Ie, { path: "/blog", element: c.jsx(AG, {}) }),
                           c.jsx(Ie, {
@@ -68156,11 +68173,11 @@ const wse = ({ content: t, onChange: e }) => {
                           }),
                           c.jsx(Ie, {
                             path: "/services/store-development",
-                            element: c.jsx(gq, {}),
+                            element: c.jsx(smdStorePg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/services/add-branding",
-                            element: c.jsx(vq, {}),
+                            element: c.jsx(smdBrandPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/terms-condition",
@@ -68172,19 +68189,23 @@ const wse = ({ content: t, onChange: e }) => {
                           }),
                           c.jsx(Ie, {
                             path: "/services/ai-automation",
-                            element: c.jsx(mG, {}),
+                            element: c.jsx(smdAutomationPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/services/seo",
-                            element: c.jsx(smdSeoPg, {}),
+                            element: c.jsx(smdSeoPg2, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/services/speed-optimization",
-                            element: c.jsx(smdSpdPg, {}),
+                            element: c.jsx(smdSpeedPg2, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/services/cro",
-                            element: c.jsx(smdCroPg, {}),
+                            element: c.jsx(smdCroPg2, {}),
+                          }),
+                          c.jsx(Ie, {
+                            path: "/services/paid-ads",
+                            element: c.jsx(smdAdsPg, {}),
                           }),
                           c.jsx(Ie, {
                             path: "/privacy-policy",

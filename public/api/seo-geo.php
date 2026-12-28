@@ -31,11 +31,11 @@ function smd_service_catalog(string $site): array {
         ['Excel & Workflow Automation', '/services/ai-automation', 'Reports, sheets and approvals that update themselves with n8n, Make or Zapier.'],
         ['CRM & Lead Pipelines', '/services/ai-automation', 'Every lead logged, tracked and followed up in GoHighLevel or a custom CRM.'],
         ['E-commerce Automation', '/services/ai-automation', 'Order updates, cart recovery and AI customer support flows for online stores.'],
-        ['Performance Marketing & Paid Ads', '/services', 'Meta, Google and TikTok campaigns built around tracked leads and sales.'],
+        ['Performance Marketing & Paid Ads', '/services/paid-ads', 'Meta, Google and TikTok campaigns built around tracked leads and sales.'],
         ['SEO, AEO & GEO', '/services/seo', 'Technical SEO, on-page work, AEO and GEO so more customers find you in Google and AI answers.'],
         ['Social Media & Content Strategy', '/content-creation', 'Content plans and creative made for each platform and audience.'],
         ['Creative & Brand Systems', '/services/add-branding', 'Logos, visual identity and brand guidelines that build trust.'],
-        ['High-Converting Website Development', '/portfolio', 'Fast, mobile-first websites with tracking, forms and chat wired in.'],
+        ['High-Converting Website Development', '/services/store-development', 'Fast, mobile-first websites with tracking, forms and chat wired in.'],
         ['E-commerce / Online Store Development', '/services/store-development', 'Shopify and online stores designed to sell, with speed and CRO built in.'],
     ];
 }

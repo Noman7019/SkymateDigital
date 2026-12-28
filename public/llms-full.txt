@@ -21,22 +21,26 @@
 
 ## Services in detail
 
-### Shopify Store Development (https://skymatedigital.com/services/store-development)
+### Website & Online Store Development (https://skymatedigital.com/services/store-development)
 
-Building high-converting Shopify stores designed to grow businesses and maximise sales. Deliverables include custom Shopify store development, premium theme customisation, conversion-focused UI/UX design, mobile-first responsive design, GA4 and analytics integration, technical SEO optimisation, app integration and automation, and performance and security optimisation. Stores are equipped with analytics and marketing tools including Google Analytics 4 (GA4), Microsoft Clarity, Google Tag Manager, Meta Pixel and Google Search Console.
+Fast, mobile-first business websites and Shopify stores with tracking, forms, chat and automation wired in. Deliverables include business websites and landing pages, custom Shopify store development, premium theme customisation, conversion-focused UI/UX design, mobile-first responsive design, GA4, GTM and Meta Pixel setup, technical SEO and Core Web Vitals, app, CRM and automation integration, and performance and security optimisation. Every build ships with Google Analytics 4 (GA4), Microsoft Clarity, Google Tag Manager, Meta Pixel and Google Search Console.
 
 ### Brand Identity & Branding (https://skymatedigital.com/services/add-branding)
 
 Building memorable brands that inspire trust, recognition and long-term business growth. Includes custom logo design, brand style guide, packaging design, social media branding and marketing collateral. Branding process: brand discovery; strategy and identity (positioning, messaging, logo, colour palette, typography, visual identity system); brand launch (complete brand assets, guidelines and marketing materials).
 
-### AI Automation (https://skymatedigital.com/services/ai-automation)
+### AI & Business Automation (https://skymatedigital.com/services/ai-automation)
 
-AI-driven customer service and end-to-end business automation systems for high-volume e-commerce. A notable implementation was for NoblTravel, a high-volume e-commerce store, where the team designed and deployed an automated AI-driven customer service infrastructure for large volumes of support requests. The website assistant also describes n8n and Zapier multi-step automations, GoHighLevel and custom CRM pipelines, website AI chatbots and WhatsApp or voice receptionists, and automated lead capture, instant alerts and follow-ups.
+AI assistants, WhatsApp and chatbot automation, Excel and workflow automation (n8n, Make, Zapier), GoHighLevel and custom CRM pipelines, and e-commerce automation. Business Automation in 60 Minutes: the client picks one repetitive task, the team maps it with them and switches on an automation that handles it, then gives a list of what to automate next. Case study: for NoblTravel, a high-volume e-commerce store, the team designed and deployed a fully automated, AI-driven customer service system that handles large volumes of support requests in real time.
 
-### Shopify SEO, AEO & GEO (https://skymatedigital.com/services/seo)
+### Performance Marketing & Paid Ads (https://skymatedigital.com/services/paid-ads)
+
+Google, Meta, TikTok, LinkedIn and Microsoft Ads campaigns with conversion tracking through GA4, Google Tag Manager, Microsoft Clarity, Meta Pixel and the Conversions API, with leads sent to the client's CRM. Includes strategy, audience research, campaign setup, landing page optimisation, A/B testing, optimisation and monthly reporting. Ad spend is paid by the client directly to the ad platforms.
+
+### SEO, AEO & GEO (https://skymatedigital.com/services/seo)
 
 - Technical SEO: site speed and Core Web Vitals, schema markup, crawl budget, mobile-first indexing, XML sitemap management.
-- On-page SEO: product and category page optimization, meta titles and descriptions, URL structure, internal linking.
+- On-page SEO: service, product and category page optimization, meta titles and descriptions, URL structure, internal linking.
 - Content and AEO: blog content for featured snippets, FAQ schema, People Also Ask, voice search.
 - Off-page SEO: link building, digital PR, local SEO for brick-and-click brands.
 - Definitions used by Sky Mate Digital: SEO is traditional search engine optimization for Google; AEO is Answer Engine Optimization for featured snippets, People Also Ask and voice search; GEO is Generative Engine Optimization for AI citations in tools such as ChatGPT and Perplexity. Sky Mate Digital handles all three.
@@ -44,11 +48,11 @@ AI-driven customer service and end-to-end business automation systems for high-v
 
 ### Speed Optimization (https://skymatedigital.com/services/speed-optimization)
 
-Audit with PageSpeed Insights, GTmetrix, WebPageTest, Core Web Vitals and Shopify Theme Inspector; implementation covering image optimization (WebP, lazy loading, compression), CSS/JS minification and deferral, critical CSS, CDN, caching, font-display: swap and app cleanup. Targets: LCP under 2.5 seconds, CLS under 0.1, INP under 200 ms.
+Audit with PageSpeed Insights, GTmetrix, WebPageTest, and Core Web Vitals; implementation covering image optimization (WebP, lazy loading, compression), CSS/JS minification and deferral, critical CSS, CDN, caching, font-display: swap and app cleanup. Targets: LCP under 2.5 seconds, CLS under 0.1, INP under 200 ms.
 
 ### Conversion Rate Optimization (https://skymatedigital.com/services/cro)
 
-CRO audit with heatmap analysis (Microsoft Clarity, Hotjar), session recordings, funnel analysis, competitor benchmarking and mobile UX audit; A/B testing of product pages, checkout flow, CTAs and landing pages; UX/UI optimization including trust signals, social proof and cart abandonment reduction.
+CRO audit with heatmap analysis (Microsoft Clarity, Hotjar), session recordings, funnel analysis, competitor benchmarking and mobile UX audit; A/B testing of landing pages, product pages, checkout flow and CTAs; UX/UI optimization including trust signals, social proof and cart abandonment reduction.
 
 ## Process
 
@@ -113,6 +117,7 @@ Sky Mate Digital was founded by Noman Rashid, who leads the agency's automation,
 - https://skymatedigital.com/services/seo
 - https://skymatedigital.com/services/speed-optimization
 - https://skymatedigital.com/services/cro
+- https://skymatedigital.com/services/paid-ads
 - https://skymatedigital.com/portfolio
 - https://skymatedigital.com/content-creation
 - https://skymatedigital.com/blog
