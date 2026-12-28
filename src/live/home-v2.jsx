@@ -350,6 +350,7 @@ function OrbitGlobe() {
   const [active, setActive] = useS(null);
   const activeRef = useRf(null);
   const hoverRef = useRf(false);
+  const cardHoverRef = useRf(false);
   useE(() => { activeRef.current = active; }, [active]);
 
   useE(() => {
@@ -385,7 +386,7 @@ function OrbitGlobe() {
 
     const draw = (t) => {
       const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
-      const target = hoverRef.current || activeRef.current ? 0.04 : 1;
+      const target = hoverRef.current || activeRef.current != null ? 0 : 1;
       speedK += (target - speedK) * 0.06;
       if (!RM) rot += dt * 0.22 * speedK;
       const R0 = Math.min(W, H) * (W < 640 ? 0.27 : 0.25), cx = W / 2, cy = H / 2, f = R0 * 5;
@@ -480,14 +481,14 @@ function OrbitGlobe() {
         {ORBIT_SERVICES.map((s, i) => (
           <button key={s.key} type="button" ref={(el) => (nodeRefs.current[i] = el)}
             className={`sm2-onode ${active === i ? "sm2-on" : ""}`}
-            onPointerEnter={(e) => { if (e.pointerType !== "touch") { hoverRef.current = true; setActive(i); } }}
+            onPointerEnter={(e) => { if (e.pointerType !== "touch" && !cardHoverRef.current) { hoverRef.current = true; setActive(i); } }}
             onFocus={() => setActive(i)}
             onClick={() => setActive((a) => (a === i ? null : i))}
             aria-pressed={active === i}>
             <span className="sm2-onode-ic"><Icon n={s.icon} size={16} /></span>{s.label}
           </button>
         ))}
-        <div className={`sm2-gcard ${svc ? "sm2-show" : ""}`} role="region" aria-live="polite" aria-label="Service details">
+        <div className={`sm2-gcard ${svc ? "sm2-show" : ""}`} onPointerEnter={() => (cardHoverRef.current = true)} onPointerLeave={() => (cardHoverRef.current = false)} role="region" aria-live="polite" aria-label="Service details">
           {svc ? (
             <>
               <button type="button" className="sm2-gcard-x" onClick={() => { setActive(null); hoverRef.current = false; }} aria-label="Close details">×</button>

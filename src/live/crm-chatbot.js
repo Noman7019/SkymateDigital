@@ -174,6 +174,7 @@
     ".smd-chat-input:focus{border-color:#60A5FA;}",
     ".smd-send-btn{flex:none;width:42px;border:none;border-radius:12px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;cursor:pointer;display:grid;place-items:center;}",
     ".smd-send-btn:disabled{opacity:.45;cursor:default;}",
+    ".smd-msg.bot.smd-wide{max-width:100%;width:100%;}",
     ".smd-lead-form{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;background:#081226;border:1px solid rgba(96,165,250,.3);border-radius:12px;}",
     ".smd-lead-form input,.smd-lead-form select,.smd-lead-form textarea{width:100%;box-sizing:border-box;background:#13254A;border:1px solid rgba(148,163,184,.25);border-radius:9px;padding:9px 10px;color:#fff;font-size:13px;font-family:inherit;outline:none;}",
     ".smd-lead-form button[type=submit]{padding:10px 12px;border:none;border-radius:9px;background:#2563EB;color:#fff;font-size:13px;font-weight:600;cursor:pointer;}",
@@ -207,14 +208,14 @@
     if (/whatsapp|wa |chatbot|chat bot|assistant|ai agent/.test(q)) {
       return { text: "We set up AI assistants and chatbots on WhatsApp and your website:\n• Instant answers from your own FAQs and services\n• Lead details captured in the chat\n• Bookings and reminders sent automatically\n• Handoff to your team when a person is needed", actions: ["quote", "calendly", "whatsapp"], chips: ["How long does setup take?", "Get a free quote"] };
     }
+    if (/seo|aeo|geo|market|ads|meta|google|tiktok|social|content|brand|traffic/.test(q)) {
+      return { text: "Our marketing and growth team covers:\n• Performance marketing and paid ads (Meta, Google, TikTok)\n• SEO, AEO and GEO for Google and AI search\n• Social media and content strategy\n• Creative and brand systems\n\nWould you like a free audit or a quote?", actions: ["quote", "calendly", "whatsapp"] };
+    }
     if (/autom|n8n|zapier|make\.com|workflow|excel|sheet|crm|ghl|gohighlevel|pipeline|lead/.test(q)) {
       return { text: "We automate the busywork for businesses in any industry:\n• AI assistants, WhatsApp and website chatbots\n• Excel and workflow automation (n8n, Make, Zapier)\n• CRM and lead pipelines (GoHighLevel or custom)\n• E-commerce automation\n\nTell us one task that eats your team's time and we'll show you how to automate it.", actions: ["quote", "calendly", "whatsapp"], chips: ["Automation in 60 minutes", "See the NoblTravel case study"] };
     }
     if (/noblt|case stud|result|portfolio|example|client/.test(q)) {
       return { text: "One example: for NoblTravel, a high-volume e-commerce store, we built a fully automated AI customer service system that handles large volumes of support requests in real time.\n\nYou can read it on our AI Automation page, or see our websites in the portfolio.", actions: ["calendly", "whatsapp"], chips: ["What can you automate?", "Get a free quote"] };
-    }
-    if (/seo|aeo|geo|market|ads|meta|google|tiktok|social|content|brand|traffic/.test(q)) {
-      return { text: "Our marketing and growth team covers:\n• Performance marketing and paid ads (Meta, Google, TikTok)\n• SEO, AEO and GEO for Google and AI search\n• Social media and content strategy\n• Creative and brand systems\n\nWould you like a free audit or a quote?", actions: ["quote", "calendly", "whatsapp"] };
     }
     if (/web|site|store|shop|shopify|ecommerce|e-commerce|landing/.test(q)) {
       return { text: "We build high-converting websites and online stores (including Shopify), with speed, tracking, forms and chat wired in from day one.\n\nTell us what you're building or book a free call.", actions: ["quote", "calendly", "whatsapp"] };
@@ -292,7 +293,7 @@
       var wrap = document.createElement("div");
       wrap.className = "smd-row";
       var inner = document.createElement("div");
-      inner.className = "smd-msg bot";
+      inner.className = "smd-msg bot smd-wide";
       inner.innerHTML =
         '<strong>Quick Project Request</strong>' +
         '<form class="smd-lead-form">' +
