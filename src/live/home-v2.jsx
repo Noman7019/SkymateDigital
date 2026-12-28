@@ -895,26 +895,59 @@ function FloatingPill() {
   );
 }
 
+// One failing section must never blank the whole page. ?sm2debug=1 shows any error on screen.
+let Safe = ({ children }) => children;
+const DEBUG = typeof location !== "undefined" && /[?&]sm2debug=1/.test(location.search);
+function showDebug(msg) {
+  if (!DEBUG || typeof document === "undefined") return;
+  let el = document.getElementById("sm2-debug");
+  if (!el) { el = document.createElement("pre"); el.id = "sm2-debug"; el.setAttribute("role", "alert"); el.style.cssText = "position:fixed;left:8px;top:90px;z-index:2147483647;max-width:90vw;max-height:60vh;overflow:auto;background:#7f1d1d;color:#fff;font:12px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap"; document.body.appendChild(el); }
+  el.textContent += msg + "\n";
+}
+if (typeof window !== "undefined" && DEBUG) {
+  window.addEventListener("error", (e) => showDebug("error: " + (e.error && e.error.stack ? e.error.stack.split("\n").slice(0, 4).join(" | ") : e.message)));
+  window.addEventListener("unhandledrejection", (e) => showDebug("rejection: " + String(e.reason)));
+}
+function makeSafe() {
+  class SafeSection extends R.Component {
+    constructor(p) { super(p); this.state = { err: null }; }
+    static getDerivedStateFromError(err) { return { err }; }
+    componentDidCatch(err) { try { console.error("[sm2] section failed:", this.props.name, err); showDebug(`section ${this.props.name}: ${err && err.stack ? err.stack.split("\n").slice(0, 4).join(" | ") : err}`); } catch (_) {} }
+    render() { return this.state.err ? null : this.props.children; }
+  }
+  Safe = SafeSection;
+}
+
 function HomeV2({ data = {} }) {
   useE(() => { startLenis(); document.documentElement.classList.add("sm2-home"); return () => document.documentElement.classList.remove("sm2-home"); }, []);
   return (
     <div className="sm2">
-      <Hero stats={data.stats} />
-      <ToolMarquee />
-      <OrbitGlobe />
-      <AutomationFlow />
-      <HowWeWork steps={data.steps} />
-      <BeforeAfter />
-      <Services />
-      <Founder />
-      <Proof stats={data.stats} portfolio={data.portfolio} testimonials={data.testimonials} />
-      <Booking ContactBlock={data.ContactBlock} />
-      <FloatingPill />
+      <Safe name="hero"><Hero stats={data.stats} /></Safe>
+      <Safe name="marquee"><ToolMarquee /></Safe>
+      <Safe name="globe"><OrbitGlobe /></Safe>
+      <Safe name="flow"><AutomationFlow /></Safe>
+      <Safe name="how"><HowWeWork steps={data.steps} /></Safe>
+      <Safe name="beforeafter"><BeforeAfter /></Safe>
+      <Safe name="services"><Services /></Safe>
+      <Safe name="founder"><Founder /></Safe>
+      <Safe name="proof"><Proof stats={data.stats} portfolio={data.portfolio} testimonials={dedupe(data.testimonials)} /></Safe>
+      <Safe name="book"><Booking ContactBlock={data.ContactBlock} /></Safe>
+      <Safe name="pill"><FloatingPill /></Safe>
     </div>
   );
 }
 
+const dedupe = (list) => { const seen = new Set(); return (list || []).filter((t) => (seen.has(t.name) ? false : (seen.add(t.name), true))); };
+
+// Error boundary for other parts of the site (app.js wraps the fluid cursor in it).
+export function makeBoundary(React) {
+  if (!R) { R = React; h = React.createElement; F = React.Fragment; }
+  if (Safe.prototype === undefined || !(Safe.prototype instanceof React.Component)) makeSafe();
+  return Safe;
+}
+
 export function makeHome(React) {
   R = React; h = React.createElement; F = React.Fragment;
+  makeSafe();
   return HomeV2;
 }

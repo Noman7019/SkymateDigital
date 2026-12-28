@@ -1,4 +1,4 @@
-import { makeHome as smdMakeHome } from "./home-v2.jsx";
+import { makeHome as smdMakeHome, makeBoundary as smdMakeBoundary } from "./home-v2.jsx";
 // ---- Sky Mate Digital: blog API client (injected by scripts/patch_blog.py) ----
 const __SMD_API = "/api/blog.php";
 const __smdPoster = (src) => String(src).replace(/\.mp4$/, "-poster.webp");
@@ -25553,7 +25553,7 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
                       className:
                         "button-children inline-flex items-center gap-2",
                       children: [
-                        "Get My Free Store Audit",
+                        "Book a Free Strategy Call",
                         c.jsx(dt, { className: "w-4 h-4" }),
                       ],
                     }),
@@ -32297,7 +32297,7 @@ const qW = [
     });
   },
   KW = "e5d09f0f-46b1-49d8-9b70-77842df23dbb",
-  hg = ["Shopify Store Creation", "Branding", "Paid Ads"],
+  hg = ["AI & Automation", "Paid Ads & SEO", "Website / Store"],
   pg =
     "w-full border-0 border-b border-[#d0d0d0] bg-transparent px-0 py-2.5 text-[15px] text-[#0a0a0a] placeholder:text-[#b0b0b0] focus:border-[#2A62EB] focus:ring-0 focus:outline-none transition-colors",
   YW = () => {
@@ -68067,6 +68067,8 @@ const wse = ({ content: t, onChange: e }) => {
         });
   },
   smdHomeC = { c: null },
+  smdBoundaryC = { c: null },
+  smdBoundary = () => smdBoundaryC.c || (smdBoundaryC.c = smdMakeBoundary(S)),
   smdHome = () => {
     smdHomeC.c || (smdHomeC.c = smdMakeHome(S));
     return c.jsx(smdHomeC.c, { data: { stats: KU, steps: qs, portfolio: Ox, testimonials: ik, ContactBlock: YW } });
@@ -68080,7 +68082,7 @@ const wse = ({ content: t, onChange: e }) => {
           s = () => ["pointermove", "pointerdown", "touchstart"].forEach((i) => window.removeEventListener(i, r));
         return (["pointermove", "pointerdown", "touchstart"].forEach((i) => window.addEventListener(i, r, { passive: !0 })), s);
       }, []),
-      e ? c.jsx(SG, t) : null
+      e ? c.jsx(smdBoundary(), { name: "fluid-cursor", children: c.jsx(SG, t) }) : null
     );
   },
   Sse = new pO(),
