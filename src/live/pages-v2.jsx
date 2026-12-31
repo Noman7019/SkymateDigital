@@ -22,13 +22,13 @@ function A({ to, className, children, ...rest }) {
 
 // Browser-tab titles, kept in step with public/api/render.php (which serves them to crawlers).
 const TITLES = {
-  "/about": "About Sky Mate Digital | AI Automation & Marketing Agency in Dubai",
+  "/about": "About Sky Mate Digital | AI Automation & Marketing Agency",
   "/services": "Services | AI Automation, Paid Ads, SEO & Websites | Sky Mate Digital",
   "/contact-us": "Contact Sky Mate Digital | Book a Free 60-Min Automation Call",
   "/portfolio": "Portfolio | Websites, Automation & Content | Sky Mate Digital",
   "/services/store-development": "Website & Online Store Development | Sky Mate Digital",
   "/services/add-branding": "Branding & Brand Identity | Sky Mate Digital",
-  "/services/ai-automation": "AI & Business Automation Services in Dubai | Sky Mate Digital",
+  "/services/ai-automation": "AI & Business Automation Services for Clients Worldwide | Sky Mate Digital",
   "/services/paid-ads": "Paid Ads & Performance Marketing | Sky Mate Digital",
   "/services/seo": "SEO, AEO & GEO Services | Sky Mate Digital",
   "/services/speed-optimization": "Website Speed Optimization | Sky Mate Digital",
@@ -641,8 +641,8 @@ function AboutPage({ stats, team, steps }) {
   return (
     <Shell>
       <PageHero eyebrow="About Sky Mate Digital" kind="about" title="We take the busywork off" accent="and help you grow"
-        lead="An AI automation and digital marketing agency based in Dubai, with a team in Pakistan, working with clients worldwide."
-        chips={["Dubai, UAE", "Team in Pakistan", "Clients worldwide", "One accountable team"]} />
+        lead="An AI automation and digital marketing agency based in Bahawalpur, Pakistan, serving clients in Pakistan, the UAE and worldwide."
+        chips={["Bahawalpur, Pakistan", "Serving Pakistan and the UAE", "Clients worldwide", "One accountable team"]} />
       <section className="sm3-sec">
         <div className="sm2-wrap sm3-split">
           <Reveal className="sm3-intro">
@@ -754,7 +754,7 @@ function ContactPage({ ContactBlock }) {
       <section className="sm3-sec sm3-alab">
         <div className="sm2-wrap">
           <div className="sm3-values">
-            {[["Response in 24h", "On business days, we typically reply within 24 hours."], ["NDA-friendly", "We can sign an NDA before you share sensitive details."], ["Clear milestones", "Weekly updates, transparent scope and measurable progress."], ["Dubai office", "RAG Tower Business Center, Al Barsha, Dubai, UAE."]].map(([t, x], i) => (
+            {[["Response in 24h", "On business days, we typically reply within 24 hours."], ["NDA-friendly", "We can sign an NDA before you share sensitive details."], ["Clear milestones", "Weekly updates, transparent scope and measurable progress."], ["Our office", "Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan"]].map(([t, x], i) => (
               <Reveal key={t} delay={i * 0.06}><TiltCard className="sm3-pillar"><b>{t}</b><p>{x}</p></TiltCard></Reveal>
             ))}
           </div>

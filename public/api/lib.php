@@ -10,7 +10,7 @@ error_reporting(E_ALL);
 const SMD_SITE_URL = 'https://skymatedigital.com';
 const SMD_SITE_NAME = 'Sky Mate Digital';
 const SMD_DEFAULT_AUTHOR = 'Noman Rashid';
-const SMD_CONTACT_EMAIL = 'contact@skymatedigitals.com';
+const SMD_CONTACT_EMAIL = 'contact@skymatedigital.com';
 const SMD_DEFAULT_AUTHOR_ROLE = 'Founder';
 const SMD_DEFAULT_AUTHOR_AVATAR = '/assets/author-nr.svg';
 const SMD_TELEPHONES = ['+971 58 862 1413', '+92 300 0968859'];

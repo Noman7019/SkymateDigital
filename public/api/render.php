@@ -14,15 +14,15 @@ $path = rawurldecode($path);
 $site = smd_site_url();
 
 $pages = [
-    '/' => ['AI Automation & Digital Marketing Agency in Dubai | Sky Mate Digital',
+    '/' => ['AI Automation & Digital Marketing Agency | Sky Mate Digital',
             'Sky Mate Digital automates businesses and helps them excel: AI assistants, WhatsApp & workflow automation, CRM, paid ads, SEO/AEO/GEO and websites. Book a free call.'],
-    '/about' => ['About Sky Mate Digital | AI Automation & Marketing Agency in Dubai', 'Sky Mate Digital is an AI automation and digital marketing agency in Dubai with a team in Pakistan. Meet the founder, team and values.'],
-    '/services' => ['Services | AI Automation, Paid Ads, SEO & Websites | Sky Mate Digital', 'AI and business automation, paid ads, SEO/AEO/GEO, content, branding, websites and online stores from one team in Dubai.'],
-    '/contact-us' => ['Contact Sky Mate Digital | Book a Free 60-Min Automation Call', 'Book a free 60-minute automation call, send a message or WhatsApp Sky Mate Digital in Dubai. We reply within 24 hours on business days.'],
+    '/about' => ['About Sky Mate Digital | AI Automation & Marketing Agency', 'Sky Mate Digital is an AI automation and digital marketing agency serving clients in Pakistan, the UAE and worldwide. Meet the founder, team and values.'],
+    '/services' => ['Services | AI Automation, Paid Ads, SEO & Websites | Sky Mate Digital', 'AI and business automation, paid ads, SEO/AEO/GEO, content, branding, websites and online stores from one team serving clients in Pakistan, the UAE and worldwide.'],
+    '/contact-us' => ['Contact Sky Mate Digital | Book a Free 60-Min Automation Call', 'Book a free 60-minute automation call, send a message or WhatsApp Sky Mate Digital. We reply within 24 hours on business days.'],
     '/portfolio' => ['Portfolio | Websites, Automation & Content | Sky Mate Digital', 'Websites, online stores, AI automation and content projects delivered by Sky Mate Digital.'],
     '/services/store-development' => ['Website & Online Store Development | Sky Mate Digital', 'Fast, mobile-first websites and Shopify stores with GA4, GTM, Meta Pixel, forms, chat and CRM wired in.'],
     '/services/add-branding' => ['Branding & Brand Identity | Sky Mate Digital', 'Brand strategy, logo design, colour, typography, packaging and brand guidelines that build trust.'],
-    '/services/ai-automation' => ['AI & Business Automation Services in Dubai | Sky Mate Digital', 'AI assistants, WhatsApp and chatbot automation, n8n/Make/Zapier workflows and CRM pipelines. Book a free 60-minute automation call.'],
+    '/services/ai-automation' => ['AI & Business Automation Services for Clients Worldwide | Sky Mate Digital', 'AI assistants, WhatsApp and chatbot automation, n8n/Make/Zapier workflows and CRM pipelines. Book a free 60-minute automation call.'],
     '/services/paid-ads' => ['Paid Ads & Performance Marketing | Sky Mate Digital', 'Meta, Google, TikTok and LinkedIn ads with conversion tracking and leads sent straight to your CRM.'],
     '/blog' => ['Blog | AI Automation, Marketing & SEO Insights | Sky Mate Digital', 'Practical guides on AI automation, paid ads, SEO, AEO and GEO, websites and growth from the Sky Mate Digital team.'],
     '/privacy-policy' => ['Privacy Policy | Sky Mate Digital', 'How Sky Mate Digital collects, uses and protects your personal information.'],
@@ -39,9 +39,9 @@ $image = $site . '/og-image.png'; $imageAlt = SMD_SITE_NAME; $ogType = 'website'
 $jsonld = []; $body = ''; $extraHead = '';
 $org = ['@type' => ['Organization', 'ProfessionalService'], '@id' => $site . '/#organization', 'name' => SMD_SITE_NAME, 'url' => $site . '/', 'logo' => $site . '/og-image.png', 'email' => SMD_CONTACT_EMAIL,
     'telephone' => SMD_TELEPHONES,
-    'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'RAG Tower Business Center', 'addressLocality' => 'Al Barsha, Dubai',
-        'addressRegion' => 'Dubai', 'addressCountry' => 'AE'],
-    'hasMap' => 'https://www.google.com/maps/search/?api=1&query=RAG+Tower+Business+Center+Al+Barsha+Dubai',
+    'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Office No. 89, Lane 7, Sector D, DHA Bahawalpur', 'addressLocality' => 'Bahawalpur',
+        'addressCountry' => 'PK'],
+    'hasMap' => 'https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan',
     'image' => $site . '/og-image.png',
     'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer support', 'email' => SMD_CONTACT_EMAIL, 'telephone' => SMD_TELEPHONES]];
 $org = array_merge($org, smd_org_extra($site));  // square logo, sameAs, founder (pages.php)
@@ -54,7 +54,12 @@ try {
         if ($path === '/terms-condition') $canonical = $site . '/terms-of-service';
         if ($path === '/') { $jsonld[] = smd_home_graph($site, $org); }
         if ($sp = smd_static_page($path)) {
-            $body = '<main class="smd-ssr"><h1>' . h($sp['h1']) . '</h1>' . $sp['html'] . '</main>' . smd_static_nav();
+            $contactHtml = '';
+            if ($path === '/about' || $path === '/contact-us') {
+                $contactHtml = '<h2>Contact Sky Mate Digital</h2><address>Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan</address><p><a href="mailto:' . h(SMD_CONTACT_EMAIL) . '">' . h(SMD_CONTACT_EMAIL) . '</a></p>';
+                $jsonld[] = ['@context' => 'https://schema.org'] + $org;
+            }
+            $body = '<main class="smd-ssr"><h1>' . h($sp['h1']) . '</h1>' . $sp['html'] . $contactHtml . '</main>' . smd_static_nav();
             if ($sp['crumb']) {
                 $items = [['Home', $site . '/']];
                 if (str_starts_with($path, '/services/')) $items[] = ['Services', $site . '/services'];

@@ -25769,7 +25769,7 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
                   c.jsx("div", {
                     className:
                       "text-[18px] sm:text-[26px] md:text-[38px] leading-[1.05] font-medium tracking-[-0.02em] text-left lg:text-right break-all sm:break-normal",
-                    children: "contact@skymatedigitals.com",
+                    children: "contact@skymatedigital.com",
                   }),
                   c.jsxs("div", {
                     className:
@@ -25788,16 +25788,16 @@ const b1 = "/assets/logo-Bhtw3nnM.webp",
                         c.jsxs("b", {
                           className: "text-white flex items-center gap-2",
                           children: [
-                            c.jsx("span", { children: "🇦🇪" }),
-                            " Dubai Office",
+                            c.jsx("span", { children: "🇵🇰" }),
+                            " Office",
                           ],
                         }),
                         c.jsxs("a", {
-                          href: "https://www.google.com/maps/search/?api=1&query=RAG+Tower+Business+Center+Al+Barsha+Dubai",
+                          href: "https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan",
                           target: "_blank",
                           rel: "noopener noreferrer",
                           className: "hover:text-[#2A62EB] transition-colors duration-300",
-                          children: ["RAG Tower Business Center,", c.jsx("br", {}), " Al Barsha, Dubai, UAE"],
+                          children: ["Office No. 89, Lane 7, Sector D, DHA Bahawalpur,", c.jsx("br", {}), " Bahawalpur, Pakistan"],
                         }),
                       ],
                     }),
@@ -33228,7 +33228,7 @@ const cr = ({
                       className: `mt-4 text-white/90 text-[15px] sm:text-[20px] leading-[1.45] max-w-[560px] transition-all duration-700 ease-out ${e ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`,
                       style: { transitionDelay: e ? "150ms" : "0ms" },
                       children:
-                        "A Dubai and Pakistan based growth partner for ecommerce brands worldwide — Shopify & Amazon builds, performance media buying, and branding that converts.",
+                        "A growth partner serving ecommerce brands in Pakistan, the UAE and worldwide — Shopify & Amazon builds, performance media buying, and branding that converts.",
                     }),
                   ],
                 }),
@@ -34451,7 +34451,7 @@ const OH = () => {
                     className:
                       "mt-4 text-white/90 text-[15px] sm:text-[20px] leading-[1.45] max-w-[560px]",
                     children:
-                      "Join a Dubai and Pakistan based team delivering world-class digital products—remote-friendly, collaborative, and focused on real client outcomes.",
+                      "Join our team in Pakistan delivering world-class digital products—remote-friendly, collaborative, and focused on real client outcomes.",
                   }),
                 ],
               }),
@@ -34701,11 +34701,11 @@ const OH = () => {
                     "We're always open to meeting talented people. Send your CV and a short note about what you'd love to work on.",
                 }),
                 c.jsxs("a", {
-                  href: "mailto:contact@skymatedigitals.com?subject=Career%20Inquiry",
+                  href: "mailto:contact@skymatedigital.com?subject=Career%20Inquiry",
                   className:
                     "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#2A62EB] text-sm font-medium hover:bg-white/95 transition-colors",
                   children: [
-                    "contact@skymatedigitals.com",
+                    "contact@skymatedigital.com",
                     c.jsx(dt, { className: "w-4 h-4" }),
                   ],
                 }),
@@ -34786,11 +34786,11 @@ const OH = () => {
   WH = "/assets/contact-BiYmcZSi.jpg",
   HH = "e5d09f0f-46b1-49d8-9b70-77842df23dbb",
   qH = [
-    { icon: bs, label: "Email", value: "contact@skymatedigitals.com" },
+    { icon: bs, label: "Email", value: "contact@skymatedigital.com" },
     { icon: jB, label: "Phone (UAE)", value: "+971 58 862 1413", href: "tel:+971588621413" },
     { icon: jB, label: "Phone (Pakistan)", value: "+92 300 0968859", href: "tel:+923000968859" },
     { icon: CA, label: "Office", value: "Serving clients worldwide" },
-    { icon: CA, label: "Dubai Office", value: "RAG Tower Business Center, Al Barsha, Dubai, UAE", href: "https://www.google.com/maps/search/?api=1&query=RAG+Tower+Business+Center+Al+Barsha+Dubai" },
+    { icon: CA, label: "Pakistan Office", value: "Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan", href: "https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan" },
   ],
   Fd =
     "w-full border-0 border-b border-[#d7d7d7] bg-transparent px-0 py-2.5 text-[15px] text-[#0a0a0a] placeholder:text-[#b0b0b0] focus:border-[#2A62EB] focus:ring-0 focus:outline-none transition-colors",
@@ -34901,7 +34901,7 @@ const OH = () => {
                     className:
                       "mt-4 text-white/90 text-[15px] sm:text-[20px] leading-[1.45] max-w-[560px]",
                     children:
-                      "Premium support with personalized solutions—tell us what you're building, and we'll respond with clear next steps. Based in Dubai and Pakistan, trusted by clients worldwide.",
+                      "Premium support with personalized solutions—tell us what you're building, and we'll respond with clear next steps. Serving clients in Pakistan, the UAE and worldwide.",
                   }),
                 ],
               }),
@@ -35685,7 +35685,7 @@ const OH = () => {
                 ],
               }),
               c.jsx("a", {
-                href: "mailto:contact@skymatedigitals.com",
+                href: "mailto:contact@skymatedigital.com",
                 className:
                   "animate-bottom-top inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#2A62EB] text-black font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] transition-colors duration-200 hover:bg-[#2A62EB]/90",
                 children: c.jsxs("span", {
@@ -35845,7 +35845,7 @@ const OH = () => {
         "Portability",
         "Opt-out",
       ],
-      contact: "contact@skymatedigitals.com",
+      contact: "contact@skymatedigital.com",
       note: "We may need to verify your identity before acting on a request. You may also have the right to complain to a data protection authority in your jurisdiction.",
     },
     {
@@ -36777,7 +36777,7 @@ const ak = () => {
                               children: "Questions about your privacy?",
                             }),
                             c.jsxs("a", {
-                              href: "mailto:contact@skymatedigitals.com",
+                              href: "mailto:contact@skymatedigital.com",
                               style: {
                                 display: "flex",
                                 alignItems: "center",
@@ -36790,7 +36790,7 @@ const ak = () => {
                               },
                               children: [
                                 c.jsx(bs, { size: 12 }),
-                                "contact@skymatedigitals.com",
+                                "contact@skymatedigital.com",
                               ],
                             }),
                             c.jsxs("a", {
@@ -36821,11 +36821,11 @@ const ak = () => {
                               children: [c.jsx(jB, { size: 12 }), "+92 300 0968859"],
                             }),
                             c.jsxs("a", {
-                              href: "https://www.google.com/maps/search/?api=1&query=RAG+Tower+Business+Center+Al+Barsha+Dubai",
+                              href: "https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan",
                               target: "_blank",
                               rel: "noopener noreferrer",
                               style: { display: "flex", alignItems: "flex-start", gap: 7, fontSize: 12, color: "rgba(255,255,255,0.38)", textDecoration: "none", marginTop: 8, lineHeight: 1.5 },
-                              children: [c.jsx(CA, { size: 12, style: { flexShrink: 0, marginTop: 2 } }), "Dubai Office: RAG Tower Business Center, Al Barsha, Dubai, UAE"],
+                              children: [c.jsx(CA, { size: 12, style: { flexShrink: 0, marginTop: 2 } }), "Office: Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan"],
                             }),
                           ],
                         }),
@@ -36972,11 +36972,11 @@ const ak = () => {
                               },
                               children: [
                                 c.jsxs("a", {
-                                  href: "mailto:contact@skymatedigitals.com",
+                                  href: "mailto:contact@skymatedigital.com",
                                   className: "pp-cta-btn",
                                   children: [
                                     c.jsx(bs, { size: 16 }),
-                                    "contact@skymatedigitals.com",
+                                    "contact@skymatedigital.com",
                                   ],
                                 }),
                                 c.jsxs("a", {
@@ -39678,7 +39678,7 @@ const bG = () => {
                             children: "CONTACT",
                           }),
                           c.jsxs("a", {
-                            href: "mailto:contact@skymatedigitals.com",
+                            href: "mailto:contact@skymatedigital.com",
                             style: {
                               display: "flex",
                               alignItems: "center",
@@ -39691,7 +39691,7 @@ const bG = () => {
                             },
                             children: [
                               c.jsx(bs, { size: 12 }),
-                              "contact@skymatedigitals.com",
+                              "contact@skymatedigital.com",
                             ],
                           }),
                           c.jsxs("a", {
@@ -39722,11 +39722,11 @@ const bG = () => {
                             children: [c.jsx(jB, { size: 12 }), "+92 300 0968859"],
                           }),
                           c.jsxs("a", {
-                            href: "https://www.google.com/maps/search/?api=1&query=RAG+Tower+Business+Center+Al+Barsha+Dubai",
+                            href: "https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan",
                             target: "_blank",
                             rel: "noopener noreferrer",
                             style: { display: "flex", alignItems: "flex-start", gap: 7, fontSize: 12, color: "rgba(255,255,255,0.38)", textDecoration: "none", marginTop: 8, lineHeight: 1.5 },
-                            children: [c.jsx(CA, { size: 12, style: { flexShrink: 0, marginTop: 2 } }), "Dubai Office: RAG Tower Business Center, Al Barsha, Dubai, UAE"],
+                            children: [c.jsx(CA, { size: 12, style: { flexShrink: 0, marginTop: 2 } }), "Office: Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan"],
                           }),
                         ],
                       }),
@@ -39860,11 +39860,11 @@ const bG = () => {
                             },
                             children: [
                               c.jsxs("a", {
-                                href: "mailto:contact@skymatedigitals.com",
+                                href: "mailto:contact@skymatedigital.com",
                                 className: "cta-btn",
                                 children: [
                                   c.jsx(bs, { size: 16 }),
-                                  "contact@skymatedigitals.com",
+                                  "contact@skymatedigital.com",
                                 ],
                               }),
                               c.jsxs("a", {

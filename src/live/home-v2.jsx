@@ -300,7 +300,7 @@ function Hero({ stats }) {
       <div className="sm2-hero-bg" aria-hidden="true"><div className="sm2-glow sm2-g1" data-parallax="0.18" /><div className="sm2-glow sm2-g2" data-parallax="-0.12" /><div className="sm2-hero-grid" /></div>
       <div className="sm2-wrap sm2-hero-in">
         <div className="sm2-hero-copy">
-          <p className="sm2-eyebrow sm2-on-dark"><span className="sm2-dot" /> AI Automation &amp; Digital Marketing Agency · Dubai</p>
+          <p className="sm2-eyebrow sm2-on-dark"><span className="sm2-dot" /> AI Automation &amp; Digital Marketing Agency · Pakistan, UAE &amp; Worldwide</p>
           <h1 className="sm2-h1">
             <span className="sm2-sr">We automate businesses and help them excel.</span>
             <span aria-hidden="true">
@@ -856,10 +856,10 @@ function Booking({ ContactBlock }) {
       {ContactBlock ? h(ContactBlock, {}) : null}
       <div className="sm2-wrap">
         <div className="sm2-contact-strip">
-          <a href="mailto:contact@skymatedigitals.com"><Icon n="chat" size={18} /> contact@skymatedigitals.com</a>
+          <a href="mailto:contact@skymatedigital.com"><Icon n="chat" size={18} /> contact@skymatedigital.com</a>
           <a href={WA_URL} target="_blank" rel="noopener noreferrer"><Icon n="wa" size={18} /> +971 58 862 1413 (UAE)</a>
           <a href="tel:+923000968859"><Icon n="phone" size={18} /> +92 300 0968859 (Pakistan)</a>
-          <span><Icon n="store" size={18} /> RAG Tower Business Center, Al Barsha, Dubai</span>
+          <span><Icon n="store" size={18} /> Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan</span>
           <a href="/blog"><Icon n="web" size={18} /> Read our blog</a>
         </div>
       </div>

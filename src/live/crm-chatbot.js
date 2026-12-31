@@ -224,7 +224,7 @@
       return { text: "You can book a free strategy call on our Calendly, or message the team on WhatsApp right now.", actions: ["calendly", "whatsapp"] };
     }
     if (/contact|phone|email|office|dubai|location|address|human|person|noman|founder/.test(q)) {
-      return { text: "Here's how to reach Sky Mate Digital:\n• WhatsApp (UAE): +971 58 862 1413\n• Phone (Pakistan): +92 300 0968859\n• Email: contact@skymatedigitals.com\n• Office: RAG Tower Business Center, Al Barsha, Dubai\n\nOur founder, Noman Rashid, and the team usually reply on WhatsApp fastest.", actions: ["whatsapp", "quote", "calendly"] };
+      return { text: "Here's how to reach Sky Mate Digital:\n• WhatsApp (UAE): +971 58 862 1413\n• Phone (Pakistan): +92 300 0968859\n• Email: contact@skymatedigital.com\n• Office: Office No. 89, Lane 7, Sector D, DHA Bahawalpur, Bahawalpur, Pakistan\n\nOur founder, Noman Rashid, and the team usually reply on WhatsApp fastest.", actions: ["whatsapp", "quote", "calendly"] };
     }
     return { text: "Sky Mate Digital is an AI Automation & Digital Marketing Agency. We help businesses with:\n• AI assistants, WhatsApp and workflow automation\n• Paid ads, SEO, AEO and GEO\n• Social media, content and branding\n• Websites and online stores\n\nAsk me anything, get a free quote here, or jump to WhatsApp.", actions: ["quote", "calendly", "whatsapp"] };
   }

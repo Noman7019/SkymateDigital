@@ -28,7 +28,7 @@ function smd_static_page(string $path): ?array {
     $cta = '<p><a href="/contact-us">Get a free store audit</a> · <a href="/services">Explore our services</a></p>';
     switch ($path) {
     case '/': return ['h1' => 'We automate businesses and help them excel.', 'crumb' => null, 'service' => null,
-        'html' => $P('Sky Mate Digital is an AI Automation and Digital Marketing Agency in Dubai. AI assistants, WhatsApp and workflow automation, paid ads, SEO and websites from one team, for businesses in every industry.',
+        'html' => $P('Sky Mate Digital is an AI Automation and Digital Marketing Agency serving clients in Pakistan, the UAE and worldwide. AI assistants, WhatsApp and workflow automation, paid ads, SEO and websites from one team, for businesses in every industry.',
             'Book a free strategy call, or start with Business Automation in 60 Minutes: pick one repetitive task and we map it with you and switch on an automation that handles it.')
             . '<h2>Automation</h2>' . $L(['Business Automation in 60 Minutes', 'AI Assistants', 'WhatsApp Automation', 'Chatbot Automation', 'Excel & Workflow Automation', 'CRM & Lead Pipelines', 'E-commerce Automation'])
             . '<h2>Marketing & Growth</h2>' . $L(['Performance Marketing & Paid Ads', 'SEO / AEO / GEO (AI Search Optimization)', 'Social Media & Content Strategy', 'Creative & Brand Systems'])
@@ -38,7 +38,7 @@ function smd_static_page(string $path): ?array {
             . '<h2>Proof</h2>' . $P('250+ projects delivered, 15+ regions served and 4.7+ client ratings. Case study: AI customer service automation for NoblTravel, a high-volume e-commerce store.')
             . '<p><a href="' . SMD_CALENDLY_URL . '">Book a free strategy call</a> · <a href="/services">Explore our services</a> · <a href="https://wa.me/971588621413">WhatsApp us</a></p>'];
     case '/about': return ['h1' => 'We take the busywork off and help you grow', 'crumb' => 'About', 'service' => null,
-        'html' => $P('Sky Mate Digital is an AI automation and digital marketing agency based in Dubai, with a team in Pakistan, working with clients worldwide.')
+        'html' => $P('Sky Mate Digital is an AI automation and digital marketing agency based in Bahawalpur, Pakistan, serving clients in Pakistan, the UAE and worldwide.')
             . '<h2>From e-commerce roots to automation partner</h2>' . $P('Sky Mate Digital started with e-commerce: online stores, paid media and branding. Along the way we saw the same problem in every business: good teams losing hours to repetitive work and leads waiting too long for a reply.',
                 'Today we automate businesses in every industry and grow them with marketing they can measure, from WhatsApp and chatbot automation and CRM pipelines to paid ads, SEO, content, branding and websites. One accountable team, end to end.')
             . '<h2>Vision</h2>' . $P('To be the partner businesses trust to automate their busywork and grow with confidence.')
