@@ -23,12 +23,12 @@ function A({ to, className, children, ...rest }) {
 // Browser-tab titles, kept in step with public/api/render.php (which serves them to crawlers).
 const TITLES = {
   "/about": "About Sky Mate Digital | AI Automation & Marketing Agency",
-  "/services": "Services | AI Automation, Paid Ads, SEO & Websites | Sky Mate Digital",
+  "/services": "AI Automation, Paid Ads, SEO & Web Services | Sky Mate Digital",
   "/contact-us": "Contact Sky Mate Digital | Book a Free 60-Min Automation Call",
   "/portfolio": "Portfolio | Websites, Automation & Content | Sky Mate Digital",
   "/services/store-development": "Website & Online Store Development | Sky Mate Digital",
   "/services/add-branding": "Branding & Brand Identity | Sky Mate Digital",
-  "/services/ai-automation": "AI & Business Automation Services for Clients Worldwide | Sky Mate Digital",
+  "/services/ai-automation": "AI & Business Automation Services | Sky Mate Digital",
   "/services/paid-ads": "Paid Ads & Performance Marketing | Sky Mate Digital",
   "/services/seo": "SEO, AEO & GEO Services | Sky Mate Digital",
   "/services/speed-optimization": "Website Speed Optimization | Sky Mate Digital",

@@ -25,7 +25,7 @@ function smd_static_nav(): string {
 function smd_static_page(string $path): ?array {
     $P = fn(string ...$ps) => implode('', array_map(fn($p) => '<p>' . h($p) . '</p>', $ps));
     $L = fn(array $items) => '<ul>' . implode('', array_map(fn($i) => '<li>' . h($i) . '</li>', $items)) . '</ul>';
-    $cta = '<p><a href="/contact-us">Get a free store audit</a> · <a href="/services">Explore our services</a></p>';
+    $cta = '<p><a href="/contact-us#book">Book a free 60-minute automation call</a> · <a href="/services">Explore our services</a></p>';
     switch ($path) {
     case '/': return ['h1' => 'We automate businesses and help them excel.', 'crumb' => null, 'service' => null,
         'html' => $P('Sky Mate Digital is an AI Automation and Digital Marketing Agency serving clients in Pakistan, the UAE and worldwide. AI assistants, WhatsApp and workflow automation, paid ads, SEO and websites from one team, for businesses in every industry.',
@@ -115,10 +115,37 @@ function smd_static_page(string $path): ?array {
 /** Extra Organization/ProfessionalService properties (merged into render.php's $org). */
 function smd_org_extra(string $site): array {
     return ['@type' => ['Organization', 'ProfessionalService'], 'logo' => ['@type' => 'ImageObject', 'url' => $site . '/logo-512.png', 'width' => 512, 'height' => 512],
-        'image' => $site . '/og-image.png', 'sameAs' => SMD_SAME_AS,
+        'image' => $site . '/og-image-v2.png', 'sameAs' => SMD_SAME_AS,
         'founder' => [['@type' => 'Person', 'name' => 'Noman Rashid', 'jobTitle' => 'Founder'], ['@type' => 'Person', 'name' => 'Furqan Ahmed', 'jobTitle' => 'CEO & Co-founder']]];
 }
 function smd_website_ld(string $site): array {
     return ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => $site . '/#website', 'url' => $site . '/', 'name' => SMD_SITE_NAME,
         'inLanguage' => 'en', 'publisher' => ['@id' => $site . '/#organization']];
+}
+
+/** Visible FAQs of each page (same text as src/live/pages-v2.jsx), for FAQPage JSON-LD and the crawlable copy. */
+function smd_page_faqs(string $path): array {
+    $F = [
+        '/services/add-branding' => [
+            ['Why is branding important for a business?', 'Branding creates a memorable identity that helps customers recognise, trust and choose your business over competitors. A strong brand builds credibility and loyalty and supports long-term growth.'],
+            ['What does a complete branding package include?', 'Brand strategy, logo design, colour palette, typography, visual identity, packaging concepts, stationery, social media branding, marketing collateral and brand guidelines.'],
+            ['Can you redesign an existing brand?', 'Yes. We modernise your visual identity while keeping the recognition and trust you have already built with your customers.'],
+            ['Will I receive editable source files?', 'Yes. You receive all final brand assets, including AI, EPS, SVG, PDF, PNG, JPG and print-ready files.'],
+        ],
+        '/services/paid-ads' => [
+            ['Which advertising platforms do you manage?', 'Google Ads, Facebook, Instagram, YouTube, TikTok, LinkedIn, Microsoft Ads (Bing), Pinterest, Google Shopping, Performance Max, and Display and Remarketing.'],
+            ['How do you measure campaign success?', 'We use Google Analytics 4, Google Tag Manager, Microsoft Clarity, Meta Pixel, the Conversions API and conversion tracking to measure clicks, leads, sales, cost per acquisition and return on ad spend.'],
+            ['Do you run ads for online stores too?', 'Yes. We run Shopping ads, dynamic product ads, catalogue sales, Performance Max and remarketing for Shopify and WooCommerce stores, as well as lead generation for service businesses.'],
+            ['Will I receive regular reports?', 'Yes. You get clear monthly reports on impressions, clicks, conversions, revenue, ROAS, CPA and audience insights, with recommendations for what to do next.'],
+            ['Is ad spend included in your fee?', 'No. Advertising spend is paid by you directly to the ad platforms.'],
+        ],
+        '/services/ai-automation' => [
+            ['What is Business Automation in 60 Minutes?', 'A focused session: you pick one repetitive task, we map it with you and switch on an automation that handles it, using tools such as n8n, Make, Zapier, WhatsApp and your CRM. Typical first automations are WhatsApp auto-replies, website form to CRM alerts, booking reminders and self-updating reports.'],
+            ['Which tools do you use?', 'n8n, Make, Zapier, WhatsApp Business, Google Gemini and other AI models, GoHighLevel and custom CRMs, Google Sheets and Excel, Shopify and the tools you already run on.'],
+            ['Do you build AI chatbots and assistants?', 'Yes. We build AI assistants and website and WhatsApp chatbots trained on your services. They answer questions, capture lead details, book calls and hand off to your team when a person is needed.'],
+            ['Can automation work with my CRM?', 'Yes. We connect forms, chat, WhatsApp, ads and calendars to GoHighLevel or a custom CRM, so every lead is logged, alerted and followed up.'],
+            ['Is automation only for e-commerce?', 'No. We automate service businesses, real estate, agencies, online stores and other industries.'],
+        ],
+    ];
+    return $F[$path] ?? [];
 }

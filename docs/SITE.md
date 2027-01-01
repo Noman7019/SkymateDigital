@@ -125,3 +125,9 @@ Positioning: AI Automation & Digital Marketing Agency for all businesses ("We au
 - About page no longer shows the old timeline ("first store to cross seven figures", "50+ brands", "Industry Recognition") or the
   awards logos, because they could not be verified. Add them back in `AboutPage` only if they are real.
 - `/services/paid-ads` is new: route in app.js, SSR case in pages.php, meta in render.php, sitemap.php, seo-geo.php, llms files.
+
+### SEO pass (2027-01-01)
+- New share image `public/og-image-v2.png` (1200x630, current positioning and domain); all tags point to it. `og-image.png` was overwritten with the same picture for old caches.
+- FAQPage JSON-LD only for FAQs that are visible on the page: `smd_page_faqs()` in `pages.php` holds the same text as `pages-v2.jsx` (branding, paid ads, AI automation). Keep them in sync. The old Shopify FAQ schema on `/services/seo` was removed (not shown on the page).
+- Old service URLs now 301 to the matching new page (media-buying -> paid-ads, seo-content-writing -> seo, website-development -> store-development, automation-ai -> ai-automation; the rest -> /services).
+- Titles/descriptions tightened to about 60/155 characters; `TITLES` in pages-v2.jsx matches render.php. Sitemap static lastmod 2027-01-01.

@@ -16,7 +16,11 @@ DirectoryIndex api/render.php index.html
   RewriteRule ^(pricing|careers|testimonials)/?$ / [R=301,L,NC]
   RewriteRule ^our-work/?$ /portfolio [R=301,L,NC]
   RewriteRule ^about-us/?$ /about [R=301,L,NC]
-  RewriteRule ^services/(media-buying|app-development|digital-marketing|seo-content-writing|website-development|automation-ai|website-maintenance)/?$ / [R=301,L,NC]
+  RewriteRule ^services/media-buying/?$ /services/paid-ads [R=301,L,NC]
+  RewriteRule ^services/seo-content-writing/?$ /services/seo [R=301,L,NC]
+  RewriteRule ^services/website-development/?$ /services/store-development [R=301,L,NC]
+  RewriteRule ^services/automation-ai/?$ /services/ai-automation [R=301,L,NC]
+  RewriteRule ^services/(app-development|digital-marketing|website-maintenance)/?$ /services [R=301,L,NC]
 
   # Trailing slash -> none (canonical URLs)
   RewriteCond %{REQUEST_FILENAME} !-d

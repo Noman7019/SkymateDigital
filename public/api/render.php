@@ -15,34 +15,34 @@ $site = smd_site_url();
 
 $pages = [
     '/' => ['AI Automation & Digital Marketing Agency | Sky Mate Digital',
-            'Sky Mate Digital automates businesses and helps them excel: AI assistants, WhatsApp & workflow automation, CRM, paid ads, SEO/AEO/GEO and websites. Book a free call.'],
+            'Sky Mate Digital automates businesses: AI assistants, WhatsApp & workflow automation, CRM, paid ads, SEO/AEO/GEO and websites. Book a free call.'],
     '/about' => ['About Sky Mate Digital | AI Automation & Marketing Agency', 'Sky Mate Digital is an AI automation and digital marketing agency serving clients in Pakistan, the UAE and worldwide. Meet the founder, team and values.'],
-    '/services' => ['Services | AI Automation, Paid Ads, SEO & Websites | Sky Mate Digital', 'AI and business automation, paid ads, SEO/AEO/GEO, content, branding, websites and online stores from one team serving clients in Pakistan, the UAE and worldwide.'],
+    '/services' => ['AI Automation, Paid Ads, SEO & Web Services | Sky Mate Digital', 'AI and business automation, paid ads, SEO/AEO/GEO, content, branding, websites and online stores from one team, for clients in Pakistan, the UAE and worldwide.'],
     '/contact-us' => ['Contact Sky Mate Digital | Book a Free 60-Min Automation Call', 'Book a free 60-minute automation call, send a message or WhatsApp Sky Mate Digital. We reply within 24 hours on business days.'],
-    '/portfolio' => ['Portfolio | Websites, Automation & Content | Sky Mate Digital', 'Websites, online stores, AI automation and content projects delivered by Sky Mate Digital.'],
-    '/services/store-development' => ['Website & Online Store Development | Sky Mate Digital', 'Fast, mobile-first websites and Shopify stores with GA4, GTM, Meta Pixel, forms, chat and CRM wired in.'],
-    '/services/add-branding' => ['Branding & Brand Identity | Sky Mate Digital', 'Brand strategy, logo design, colour, typography, packaging and brand guidelines that build trust.'],
-    '/services/ai-automation' => ['AI & Business Automation Services for Clients Worldwide | Sky Mate Digital', 'AI assistants, WhatsApp and chatbot automation, n8n/Make/Zapier workflows and CRM pipelines. Book a free 60-minute automation call.'],
-    '/services/paid-ads' => ['Paid Ads & Performance Marketing | Sky Mate Digital', 'Meta, Google, TikTok and LinkedIn ads with conversion tracking and leads sent straight to your CRM.'],
-    '/blog' => ['Blog | AI Automation, Marketing & SEO Insights | Sky Mate Digital', 'Practical guides on AI automation, paid ads, SEO, AEO and GEO, websites and growth from the Sky Mate Digital team.'],
+    '/portfolio' => ['Portfolio | Websites, Automation & Content | Sky Mate Digital', 'Websites, online stores, AI automation and content projects delivered by Sky Mate Digital for clients in Pakistan, the UAE and worldwide. See the work.'],
+    '/services/store-development' => ['Website & Online Store Development | Sky Mate Digital', 'Fast, mobile-first business websites and Shopify stores with GA4, GTM, Meta Pixel, forms, chat and CRM wired in from day one. Book a free call.'],
+    '/services/add-branding' => ['Branding & Brand Identity | Sky Mate Digital', 'Brand strategy, logo design, colour, typography, packaging and brand guidelines that build trust and stay consistent. Editable source files included.'],
+    '/services/ai-automation' => ['AI & Business Automation Services | Sky Mate Digital', 'AI assistants, WhatsApp and chatbot automation, n8n/Make/Zapier workflows and CRM pipelines. Book a free 60-minute automation call.'],
+    '/services/paid-ads' => ['Paid Ads & Performance Marketing | Sky Mate Digital', 'Meta, Google, TikTok and LinkedIn ads with conversion tracking, monthly reports and leads sent straight to your CRM, built around leads and sales.'],
+    '/blog' => ['Blog: AI Automation, Marketing & SEO Guides | Sky Mate Digital', 'Practical guides on AI automation, paid ads, SEO, AEO and GEO, websites and growth from the Sky Mate Digital team.'],
     '/privacy-policy' => ['Privacy Policy | Sky Mate Digital', 'How Sky Mate Digital collects, uses and protects your personal information.'],
     '/terms-of-service' => ['Terms of Service | Sky Mate Digital', 'The terms that govern use of skymatedigital.com and Sky Mate Digital services.'],
     '/terms-condition' => ['Terms of Service | Sky Mate Digital', 'The terms that govern use of skymatedigital.com and Sky Mate Digital services.'],
     '/content-creation' => ['Content Creation Portfolio | Sky Mate Digital', 'Brand content, presentations, logos, social media posts and ad creatives produced by Sky Mate Digital.'],
     '/services/seo' => ['SEO, AEO & GEO Services | Sky Mate Digital', 'SEO, AEO and GEO that help your business show up in Google, featured snippets and AI answers like ChatGPT and Perplexity. Free SEO audit.'],
     '/services/speed-optimization' => ['Website Speed Optimization | Sky Mate Digital', 'Speed optimisation for websites and online stores to pass Core Web Vitals and keep more visitors. Free speed audit.'],
-    '/services/cro' => ['Conversion Rate Optimization (CRO) | Sky Mate Digital', 'CRO audits, A/B testing and UX fixes that turn more website visitors into customers. Free CRO audit.'],
+    '/services/cro' => ['Conversion Rate Optimization (CRO) | Sky Mate Digital', 'CRO audits, heatmaps, A/B testing and UX fixes that turn more website visitors into enquiries and customers. Start with a free CRO audit.'],
 ];
 
 $status = 200; $title = ''; $desc = ''; $canonical = $site . ($path === '/' ? '/' : $path);
-$image = $site . '/og-image.png'; $imageAlt = SMD_SITE_NAME; $ogType = 'website'; $robots = 'index, follow, max-image-preview:large';
+$image = $site . '/og-image-v2.png'; $imageAlt = 'Sky Mate Digital: AI automation and digital marketing agency'; $ogType = 'website'; $robots = 'index, follow, max-image-preview:large';
 $jsonld = []; $body = ''; $extraHead = '';
-$org = ['@type' => ['Organization', 'ProfessionalService'], '@id' => $site . '/#organization', 'name' => SMD_SITE_NAME, 'url' => $site . '/', 'logo' => $site . '/og-image.png', 'email' => SMD_CONTACT_EMAIL,
+$org = ['@type' => ['Organization', 'ProfessionalService'], '@id' => $site . '/#organization', 'name' => SMD_SITE_NAME, 'url' => $site . '/', 'logo' => $site . '/logo-512.png', 'email' => SMD_CONTACT_EMAIL,
     'telephone' => SMD_TELEPHONES,
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Office No. 89, Lane 7, Sector D, DHA Bahawalpur', 'addressLocality' => 'Bahawalpur',
         'addressCountry' => 'PK'],
     'hasMap' => 'https://www.google.com/maps/search/?api=1&query=Office+No.+89,+Lane+7,+Sector+D,+DHA+Bahawalpur,+Bahawalpur,+Pakistan',
-    'image' => $site . '/og-image.png',
+    'image' => $site . '/og-image-v2.png',
     'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer support', 'email' => SMD_CONTACT_EMAIL, 'telephone' => SMD_TELEPHONES]];
 $org = array_merge($org, smd_org_extra($site));  // square logo, sameAs, founder (pages.php)
 $crumbs = fn(array $items) => ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' =>
@@ -69,14 +69,12 @@ try {
             if ($sp['service']) $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $sp['service'][0],
                 'description' => $sp['service'][1], 'url' => $canonical, 'serviceType' => $sp['service'][0], 'areaServed' => 'Worldwide',
                 'provider' => ['@id' => $site . '/#organization', '@type' => 'Organization', 'name' => SMD_SITE_NAME, 'url' => $site . '/']];
-            if ($path === '/services/seo') {
-                $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => [
-                    ['@type' => 'Question', 'name' => 'What is Shopify development?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Shopify development is the process of building, customizing, and optimizing e-commerce stores on the Shopify platform. It includes theme customization, app integrations, speed optimization, and conversion rate optimization to help brands sell more online.']],
-                    ['@type' => 'Question', 'name' => 'How can Sky Mate Digital help grow my Shopify store?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sky Mate Digital builds high-converting Shopify stores, creates brand identities, runs Meta/Google/TikTok ads, and implements AI automation to help e-commerce brands scale from $10K to $100K+ per month.']],
-                    ['@type' => 'Question', 'name' => 'How long does it take to launch a Shopify store?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Sky Mate Digital offers a 21-day launch guarantee for Shopify store development. Stores are built, tested, and ready to sell within three weeks.']],
-                    ['@type' => 'Question', 'name' => 'What is AI automation for e-commerce?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'AI automation for e-commerce uses tools like n8n to automate customer service, order processing, inventory management, and support ticketing—cutting operational costs and speeding up response times.']],
-                    ['@type' => 'Question', 'name' => 'Do you offer SEO services for Shopify stores?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Sky Mate Digital provides technical SEO, on-page optimization, content strategy, and link building specifically for Shopify and e-commerce brands to improve search visibility and organic traffic.']],
-                ]];
+            if ($faqs = smd_page_faqs($path)) {
+                $jsonld[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs)];
+                $faqHtml = '<h2>Frequently asked questions</h2><dl>';
+                foreach ($faqs as [$q, $a]) $faqHtml .= '<dt>' . h($q) . '</dt><dd>' . h($a) . '</dd>';
+                $body = str_replace('</main>', $faqHtml . '</dl></main>', $body);
             }
         }
     }
@@ -158,11 +156,13 @@ $head = '<title>' . h($title) . "</title>\n"
     . '<meta property="og:description" content="' . h($desc) . '" />' . "\n"
     . '<meta property="og:url" content="' . h($canonical) . '" />' . "\n"
     . '<meta property="og:image" content="' . h($image) . '" />' . "\n"
+    . ($image === $site . '/og-image-v2.png' ? '<meta property="og:image:width" content="1200" />' . "\n" . '<meta property="og:image:height" content="630" />' . "\n" : '')
     . '<meta property="og:image:alt" content="' . h($imageAlt) . '" />' . "\n"
     . '<meta name="twitter:card" content="summary_large_image" />' . "\n"
     . '<meta name="twitter:title" content="' . h($title) . '" />' . "\n"
     . '<meta name="twitter:description" content="' . h($desc) . '" />' . "\n"
     . '<meta name="twitter:image" content="' . h($image) . '" />' . "\n"
+    . '<meta name="twitter:image:alt" content="' . h($imageAlt) . '" />' . "\n"
     . '<link rel="alternate" type="text/plain" title="LLMs.txt" href="' . h($site) . '/llms.txt" />' . "\n"
     . $extraHead;
 foreach ($jsonld as $j) $head .= '<script type="application/ld+json">' . json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "</script>\n";

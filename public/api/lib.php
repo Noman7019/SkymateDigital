@@ -385,7 +385,7 @@ function smd_render_crawler_blocks(string $html): array {
 // ---------- output helpers ----------
 function h(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function smd_abs_url(string $u): string {
-    if ($u === '') return smd_site_url() . '/og-image.png';
+    if ($u === '') return smd_site_url() . '/og-image-v2.png';
     return preg_match('#^https?://#i', $u) ? $u : smd_site_url() . '/' . ltrim($u, '/');
 }
 function smd_xml(string $s): string { return htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8'); }

@@ -4,7 +4,7 @@ require __DIR__ . '/lib.php';
 header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=3600');
 $site = smd_site_url();
-const SMD_STATIC_LASTMOD = '2026-12-26';
+const SMD_STATIC_LASTMOD = '2027-01-01';
 $static = ['/' => '1.0', '/about' => '0.7', '/services' => '0.8', '/portfolio' => '0.7', '/services/store-development' => '0.8',
     '/services/add-branding' => '0.8', '/services/ai-automation' => '0.8', '/services/seo' => '0.9', '/services/speed-optimization' => '0.8', '/services/cro' => '0.8', '/services/paid-ads' => '0.8', '/blog' => '0.9', '/contact-us' => '0.6',
     '/content-creation' => '0.5', '/privacy-policy' => '0.3', '/terms-of-service' => '0.3'];
